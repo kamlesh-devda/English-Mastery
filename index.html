@@ -49,6 +49,16 @@
   body.hide-hindi .hindi-text.revealed {
     filter: blur(0);
   }
+  body.hide-english .en-text {
+    filter: blur(5px);
+    user-select: none;
+    cursor: pointer;
+    transition: filter 0.18s ease;
+  }
+  body.hide-english .en-text:hover,
+  body.hide-english .en-text.revealed {
+    filter: blur(0);
+  }
   /* Thin custom scrollbar for verb strip & nav */
   .slim-scroll::-webkit-scrollbar { height: 6px; width: 6px; }
   .slim-scroll::-webkit-scrollbar-track { background: transparent; }
@@ -148,7 +158,7 @@
           <span>•</span>
           <span>50 Verbs</span>
           <span>•</span>
-          <span>23 Structures (All 12 Tenses)</span>
+          <span>24 Structures (All 12 Tenses + Would)</span>
           <span>•</span>
           <span>75 Quizzes</span><span>•</span><span>100 Builders &amp; 100 Flashcards</span>
         </div>
@@ -188,7 +198,7 @@
       </div>
       <div class="rounded-xl bg-white/10 backdrop-blur border border-white/15 px-3.5 py-2.5">
         <div class="text-[11px] uppercase tracking-wider text-slate-300 font-semibold">Mastered</div>
-        <div class="text-sm sm:text-base font-bold mt-0.5"><span id="masteredCount">0</span> / <span id="totalStructs">23</span></div>
+        <div class="text-sm sm:text-base font-bold mt-0.5"><span id="masteredCount">0</span> / <span id="totalStructs">24</span></div>
       </div>
       <div class="rounded-xl bg-white/10 backdrop-blur border border-white/15 px-3.5 py-2.5">
         <div class="text-[11px] uppercase tracking-wider text-slate-300 font-semibold">Quiz Score</div>
@@ -239,6 +249,12 @@
       <button type="button" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700" data-tab="tab-plan">
         8. 30-Day Plan
       </button>
+      <button type="button" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700" data-tab="tab-writing">
+        9. Writing Lab
+      </button>
+      <button type="button" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700" data-tab="tab-behave">
+        10. Be / Have &amp; Modals
+      </button>
     </div>
 
     <div class="flex items-center gap-2 shrink-0">
@@ -250,6 +266,10 @@
       <button id="toggleHindiBtn" type="button"
         class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs sm:text-sm font-semibold hover:bg-slate-50 dark:hover:bg-slate-700 transition whitespace-nowrap">
         Hide Hindi
+      </button>
+      <button id="toggleEnglishBtn" type="button"
+        class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-semibold hover:bg-slate-50 dark:hover:bg-slate-700 transition whitespace-nowrap">
+        Hide English
       </button>
     </div>
   </div>
@@ -303,12 +323,12 @@
       <div>
         <h2 class="text-sm sm:text-base font-bold flex items-center gap-2">
           <span>☑️ Focus Filter — Tick Only What You Want to Study</span>
-          <span id="tickCountBadge" class="px-2 py-0.5 rounded-full bg-blue-100 dark:bg-blue-900/50 text-blue-800 dark:text-blue-200 text-[11px] font-bold">All 23 selected</span>
+          <span id="tickCountBadge" class="px-2 py-0.5 rounded-full bg-blue-100 dark:bg-blue-900/50 text-blue-800 dark:text-blue-200 text-[11px] font-bold">All 24 selected</span>
         </h2>
         <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">Tick e.g. <em>Simple Present</em>, <em>Simple Past</em>, <em>Simple Future</em> or <em>Future Continuous</em> — only those items show across Lab, Formulas, Passive &amp; Matrix.</p>
       </div>
       <div class="flex flex-wrap gap-1.5">
-        <button type="button" onclick="applyTickPreset('all')" class="px-2.5 py-1 rounded-lg bg-slate-900 text-white dark:bg-blue-600 text-[11px] font-semibold">All (23)</button>
+        <button type="button" onclick="applyTickPreset('all')" class="px-2.5 py-1 rounded-lg bg-slate-900 text-white dark:bg-blue-600 text-[11px] font-semibold">All (24)</button>
         <button type="button" onclick="applyTickPreset('tenses')" class="px-2.5 py-1 rounded-lg bg-teal-50 dark:bg-teal-950/40 text-teal-800 dark:text-teal-300 border border-teal-200 dark:border-teal-800 text-[11px] font-semibold">12 Tenses</button>
         <button type="button" onclick="applyTickPreset('present')" class="px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 text-[11px] font-semibold">Present</button>
         <button type="button" onclick="applyTickPreset('past')" class="px-2.5 py-1 rounded-lg bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-[11px] font-semibold">Past</button>
@@ -324,7 +344,7 @@
   <section id="tab-lab" class="tab-panel active">
     <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
       <div>
-        <h2 class="text-xl font-bold">6-Form Sentence Lab (23 Structures — All 12 Tenses)</h2>
+        <h2 class="text-xl font-bold">6-Form Sentence Lab (24 Structures — All 12 Tenses + Would)</h2>
         <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Toggle formula chips inside any card, hear pronunciation, or mark structures mastered.</p>
       </div>
       <div class="flex flex-wrap gap-1.5" id="labCatFilters"></div>
@@ -731,6 +751,144 @@
     <div id="planContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
   </section>
 
+  <!-- TAB 9: WRITING LAB (TYPE ENGLISH ANSWERS, SCORE, RANDOM VERBS & HIDE/SHOW TOGGLES) -->
+  <section id="tab-writing" class="tab-panel">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-4 sm:p-6 mb-5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold flex items-center gap-2">
+            ✍️ Writing Lab — Translation Test
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+            Read each Hindi sentence, type the exact English translation below, and click <strong>Submit All &amp; Score</strong>. Respects your ticked topics from the Focus Filter above.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="wlRandomAllBtn" type="button" class="px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+            🔀 Randomize All Sentences
+          </button>
+          <button id="wlSubmitTopBtn" type="button" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+            ✓ Submit All &amp; Score
+          </button>
+          <button id="wlResetBtn" type="button" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+            ↺ Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- Controls Row: Verb Mode, Sentence Count, Global Hide/Show Toggles -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-200 dark:border-slate-800">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-semibold text-slate-500">Verb Mode:</span>
+          <button id="wlVerbModeRandomBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white border border-indigo-600 transition">
+            🎲 Random Verbs
+          </button>
+          <button id="wlVerbModeActiveBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 transition">
+            📌 Active Verb (<span id="wlActiveVerbName">play</span>)
+          </button>
+          <span class="text-xs font-semibold text-slate-500 ml-2">Sentences:</span>
+          <select id="wlTypeSelect" aria-label="Sentence type filter" class="px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-semibold">
+            <option value="random" selected>Mix All 6 Types</option>
+            <option value="0">1. Affirmative Only</option>
+            <option value="1">2. Negative Only</option>
+            <option value="2">3. Interrogative Only</option>
+            <option value="3">4. Neg. Interrogative Only</option>
+            <option value="4">5. WH-Question Only</option>
+            <option value="5">6. Neg. WH Only</option>
+          </select>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-xs font-semibold text-slate-500 mr-1">Show/Hide:</span>
+          <button id="wlToggleTenseBtn" type="button" class="px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 text-xs font-semibold transition">
+            Show Tense
+          </button>
+          <button id="wlToggleFormulaBtn" type="button" class="px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 text-xs font-semibold transition">
+            Show Formula
+          </button>
+          <button id="wlToggleAnswerBtn" type="button" class="px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 text-xs font-semibold transition">
+            Show Answer
+          </button>
+        </div>
+      </div>
+
+      <!-- Score Summary Banner -->
+      <div id="wlScoreBanner" class="hidden mt-4 p-4 rounded-xl border border-blue-200 dark:border-blue-800 bg-blue-50 dark:bg-blue-950/40">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="text-xs uppercase font-bold tracking-wider text-blue-700 dark:text-blue-300">Writing Lab Score</div>
+            <div class="text-2xl font-extrabold mt-0.5"><span id="wlScoreCorrect">0</span> / <span id="wlScoreTotal">0</span> <span class="text-base font-bold text-slate-500 dark:text-slate-400">(<span id="wlScorePct">0%</span>)</span></div>
+          </div>
+          <div class="flex gap-3 text-xs sm:text-sm font-bold">
+            <span class="px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-200">✓ Correct: <span id="wlCountRight">0</span></span>
+            <span class="px-3 py-1 rounded-full bg-rose-100 dark:bg-rose-900/50 text-rose-800 dark:text-rose-200">✗ Wrong: <span id="wlCountWrong">0</span></span>
+            <span class="px-3 py-1 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">○ Blank: <span id="wlCountBlank">0</span></span>
+          </div>
+        </div>
+        <div class="h-2 w-full bg-white/70 dark:bg-slate-800 rounded-full overflow-hidden mt-3">
+          <div id="wlScoreBar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width:0%"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="wlContainer" class="space-y-3.5"></div>
+
+    <div class="mt-6 flex flex-wrap justify-center gap-3">
+      <button id="wlSubmitBottomBtn" type="button" class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-extrabold shadow-md transition">
+        ✓ Submit All &amp; Get Score
+      </button>
+      <button id="wlRandomBottomBtn" type="button" class="px-5 py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-bold shadow-md transition">
+        🔀 Generate New Random Set
+      </button>
+    </div>
+  </section>
+
+  <!-- TAB 10: COMPLETE BE / HAVE / POSSESSION & ALL MODAL EXTENSIONS -->
+  <section id="tab-behave" class="tab-panel">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-4 sm:p-6 mb-5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 mb-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold flex items-center gap-2">
+            🔑 Be, Have (Possession) &amp; Complete Modal Family
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+            Master non-action sentences like <em>"I have a car"</em>, <em>"You should have a car"</em>, <em>"should be"</em>, <em>"should have been"</em>, <em>"could have had"</em>, <em>"must be"</em>, and more — across every modal.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-1.5 text-[11px] font-mono font-bold">
+          <span class="tok tok-sub">Sub</span>
+          <span class="tok tok-hv">Modal / be / have</span>
+          <span class="tok tok-v">V1 / V3 / V-ing</span>
+          <span class="tok tok-obj">Noun / Adj</span>
+        </div>
+      </div>
+
+      <!-- Live Noun / Possession Switcher -->
+      <div class="flex flex-wrap items-center gap-2 mb-3">
+        <span class="text-xs font-semibold text-slate-500">Live Object (Possession):</span>
+        <div id="bhObjChips" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <!-- Live Adjective / State Switcher -->
+      <div class="flex flex-wrap items-center gap-2 mb-3">
+        <span class="text-xs font-semibold text-slate-500">Live State (Be):</span>
+        <div id="bhAdjChips" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <!-- Modal Filter Pills -->
+      <div class="flex flex-wrap items-center gap-1.5 pt-3 border-t border-slate-200 dark:border-slate-800">
+        <span class="text-xs font-semibold text-slate-500 mr-1">Filter Modal:</span>
+        <div id="bhModalFilters" class="flex flex-wrap gap-1.5"></div>
+        <div class="ml-auto flex gap-1.5">
+          <button type="button" onclick="toggleAllBhExamples(true)" class="px-2.5 py-1 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-[11px] font-bold transition">Expand All (580 Sentences)</button>
+          <button type="button" onclick="toggleAllBhExamples(false)" class="px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-[11px] font-semibold transition">Collapse All</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="bhContainer" class="space-y-4"></div>
+  </section>
+
 </main>
 
 <!-- CONFIRMATION MODAL (replaces confirm()) -->
@@ -1002,7 +1160,7 @@ function getStructures(v) {
         [`Have you been ${ving} ${objEn} for an hour?`, `क्या तुम एक घंटे से ${objHi} ${hi} रहे हो?`, `Has she been ${ving} ${objEn} since 9 AM?`, `क्या वह सुबह 9 बजे से ${objHi} ${hi} रही है?`],
         [`Have you not been ${ving} ${objEn} since Monday?`, `क्या तुम सोमवार से ${objHi} नहीं ${hi} रहे हो?`, `Has she not been ${ving} ${objEn}?`, `क्या वह ${objHi} नहीं ${hi} रही है?`],
         [`How long have you been ${ving} ${objEn}?`, `तुम कब से ${objHi} ${hi} रहे हो?`, `Where has she been ${ving} ${objEn}?`, `वह कब से कहाँ ${objHi} ${hi} रही है?`],
-        [`Why have you not been ${ving} ${objEn}?`, `तुम क्यों नहीं ${hi} रहे हो?`, `Why has she not been ${ving} ${objEn}?`, `वह क्यों नहीं ${hi} रही है?`]
+        [`Why have you not been ${ving} ${objEn} since morning?`, `तुम सुबह से ${objHi} क्यों नहीं ${hi} रहे हो?`, `Why has she not been ${ving} ${objEn} for two hours?`, `वह दो घंटे से ${objHi} क्यों नहीं ${hi} रही है?`]
       ]
     },
 
@@ -1088,7 +1246,7 @@ function getStructures(v) {
         [`Had you been ${ving} ${objEn} for long?`, `क्या तुम काफ़ी देर से ${objHi} ${hi} रहे थे?`, `Had she been ${ving} ${objEn}?`, `क्या वह ${objHi} ${hi} रही थी?`],
         [`Had you not been ${ving} ${objEn}?`, `क्या तुम ${objHi} नहीं ${hi} रहे थे?`, `Had she not been ${ving} ${objEn}?`, `क्या वह ${objHi} नहीं ${hi} रही थी?`],
         [`How long had you been ${ving} ${objEn}?`, `तुम कब से ${objHi} ${hi} रहे थे?`, `Where had she been ${ving} ${objEn}?`, `वह कहाँ ${objHi} ${hi} रही थी?`],
-        [`Why had you not been ${ving} ${objEn}?`, `तुम क्यों नहीं ${hi} रहे थे?`, `Why had she not been ${ving} ${objEn}?`, `वह क्यों नहीं ${hi} रही थी?`]
+        [`Why had you not been ${ving} ${objEn} since morning?`, `तुम सुबह से ${objHi} क्यों नहीं ${hi} रहे थे?`, `Why had she not been ${ving} ${objEn} for two hours?`, `वह दो घंटे से ${objHi} क्यों नहीं ${hi} रही थी?`]
       ]
     },
 
@@ -1132,7 +1290,7 @@ function getStructures(v) {
         [`Will you be ${ving} ${objEn}?`, `क्या तुम ${objHi} ${hi} रहे होंगे?`, `Will she be ${ving} ${objEn}?`, `क्या वह ${objHi} ${hi} रही होगी?`],
         [`Will you not be ${ving} ${objEn}?`, `क्या तुम ${objHi} नहीं ${hi} रहे होंगे?`, `Will she not be ${ving} ${objEn}?`, `क्या वह ${objHi} नहीं ${hi} रही होगी?`],
         [`Where will you be ${ving} ${objEn}?`, `तुम कहाँ ${objHi} ${hi} रहे होंगे?`, `When will she be ${ving} ${objEn}?`, `वह कब ${objHi} ${hi} रही होगी?`],
-        [`Why will you not be ${ving} ${objEn}?`, `तुम क्यों नहीं ${hi} रहे होंगे?`, `Why will she not be ${ving} ${objEn}?`, `वह क्यों नहीं ${hi} रही होगी?`]
+        [`Why will you not be ${ving} ${objEn}?`, `तुम ${objHi} क्यों नहीं ${hi} रहे होंगे?`, `Why will she not be ${ving} ${objEn}?`, `वह ${objHi} क्यों नहीं ${hi} रही होगी?`]
       ]
     },
     {
@@ -1153,7 +1311,7 @@ function getStructures(v) {
         [`Will you have ${v3} ${objEn}?`, `क्या तुम ${objHi} ${hi} चुके होंगे?`, `Will she have ${v3} ${objEn}?`, `क्या वह ${objHi} ${hi} चुकी होगी?`],
         [`Will you not have ${v3} ${objEn}?`, `क्या तुम ${objHi} नहीं ${hi} चुके होंगे?`, `Will she not have ${v3} ${objEn}?`, `क्या वह ${objHi} नहीं ${hi} चुकी होगी?`],
         [`When will you have ${v3} ${objEn}?`, `तुम कब तक ${objHi} ${hi} चुके होंगे?`, `How will she have ${v3} ${objEn}?`, `वह कैसे ${objHi} ${hi} चुकी होगी?`],
-        [`Why will you not have ${v3} ${objEn}?`, `तुम क्यों नहीं ${hi} चुके होंगे?`, `Why will she not have ${v3} ${objEn}?`, `वह क्यों नहीं ${hi} चुकी होगी?`]
+        [`Why will you not have ${v3} ${objEn}?`, `तुम ${objHi} क्यों नहीं ${hi} चुके होंगे?`, `Why will she not have ${v3} ${objEn}?`, `वह ${objHi} क्यों नहीं ${hi} चुकी होगी?`]
       ]
     },
     {
@@ -1169,12 +1327,12 @@ function getStructures(v) {
         [["wh","WH"],"+",["hv","will"],"+",["sub","Sub"],"+",["neg","not"],"+",["hv","have been"],"+",["v","V-ing"],"+",["obj","Obj?"]]
       ],
       rows: [
-        [`I will have been ${ving} ${objEn} for two hours.`, `मैं दो घंटे से ${objHi} ${hi} रहा हूँगा।`, `She will have been ${ving} ${objEn}.`, `वह सुबह से ${objHi} ${hi} रही होगी।`],
+        [`I will have been ${ving} ${objEn} for two hours.`, `मैं दो घंटे से ${objHi} ${hi} रहा हूँगा।`, `She will have been ${ving} ${objEn} since morning.`, `वह सुबह से ${objHi} ${hi} रही होगी।`],
         [`I will not have been ${ving} ${objEn}.`, `मैं ${objHi} नहीं ${hi} रहा हूँगा।`, `She will not have been ${ving} ${objEn}.`, `वह ${objHi} नहीं ${hi} रही होगी।`],
         [`Will you have been ${ving} ${objEn}?`, `क्या तुम ${objHi} ${hi} रहे होंगे?`, `Will she have been ${ving} ${objEn}?`, `क्या वह ${objHi} ${hi} रही होगी?`],
         [`Will you not have been ${ving} ${objEn}?`, `क्या तुम ${objHi} नहीं ${hi} रहे होंगे?`, `Will she not have been ${ving} ${objEn}?`, `क्या वह ${objHi} नहीं ${hi} रही होगी?`],
         [`How long will you have been ${ving} ${objEn}?`, `तुम कितनी देर से ${objHi} ${hi} रहे होंगे?`, `Where will she have been ${ving} ${objEn}?`, `वह कहाँ ${objHi} ${hi} रही होगी?`],
-        [`Why will you not have been ${ving} ${objEn}?`, `तुम क्यों नहीं ${hi} रहे होंगे?`, `Why will she not have been ${ving} ${objEn}?`, `वह क्यों नहीं ${hi} रही होगी?`]
+        [`Why will you not have been ${ving} ${objEn} for two hours?`, `तुम दो घंटे से ${objHi} क्यों नहीं ${hi} रहे होंगे?`, `Why will she not have been ${ving} ${objEn} since morning?`, `वह सुबह से ${objHi} क्यों नहीं ${hi} रही होगी?`]
       ]
     },
 
@@ -1350,7 +1508,28 @@ function getStructures(v) {
       ]
     },
     {
-      id: "may-might", cat: "Modal Verb", short: "May / Might", title: "21. May / Might (Permission & Possibility)",
+      id: "would", cat: "Modal Verb", short: "Would", title: "21. Would (Polite Request, Past Habit & Imaginary)",
+      badge: "करता / करूँगा / पसंद करूँगा",
+      compare: "Used for polite requests (<em>Would you...?</em>), imaginary results (<em>I would go</em>), and past habits (<em>used to</em>).",
+      formulas: [
+        [["sub","Sub"],"+",["hv","would"],"+",["v","V1"],"+",["obj","Obj"]],
+        [["sub","Sub"],"+",["hv","would"],"+",["neg","not"],"+",["v","V1"],"+",["obj","Obj"]],
+        [["hv","Would"],"+",["sub","Sub"],"+",["v","V1"],"+",["obj","Obj?"]],
+        [["hv","Would"],"+",["sub","Sub"],"+",["neg","not"],"+",["v","V1"],"+",["obj","Obj?"]],
+        [["wh","WH"],"+",["hv","would"],"+",["sub","Sub"],"+",["v","V1"],"+",["obj","Obj?"]],
+        [["wh","WH"],"+",["hv","would"],"+",["sub","Sub"],"+",["neg","not"],"+",["v","V1"],"+",["obj","Obj?"]]
+      ],
+      rows: [
+        [`I would ${v1} ${objEn}.`, `मैं ${objHi} ${hi}ता / ${hiFutI}।`, `I would like to ${v1} ${objEn}.`, `मैं ${objHi} ${hi}ना पसंद करूँगा।`],
+        [`I would not ${v1} ${objEn}.`, `मैं ${objHi} नहीं ${hi}ता / ${hiFutI}।`, `He would not ${v1} ${objEn}.`, `वह ${objHi} नहीं ${hi}ता।`],
+        [`Would you ${v1} ${objEn}, please?`, `कृपया क्या आप ${objHi} ${hiFutYou}?`, `Would she ${v1} ${objEn}?`, `क्या वह ${objHi} ${hiFutShe}?`],
+        [`Would you not ${v1} ${objEn}?`, `क्या तुम ${objHi} नहीं ${hi}ते?`, `Would he not ${v1} ${objEn}?`, `क्या वह ${objHi} नहीं ${hi}ता?`],
+        [`When would you ${v1} ${objEn}?`, `तुम ${objHi} कब ${hi}ते / ${hiFutYou}?`, `What would she ${v1}?`, `वह क्या ${hi}ती?`],
+        [`Why would you not ${v1} ${objEn}?`, `तुम ${objHi} क्यों नहीं ${hi}ते?`, `Why wouldn't he ${v1} ${objEn}?`, `वह ${objHi} क्यों नहीं ${hi}ता?`]
+      ]
+    },
+    {
+      id: "may-might", cat: "Modal Verb", short: "May / Might", title: "22. May / Might (Permission & Possibility)",
       badge: "शायद / सकता है",
       compare: "<strong>May</strong> = ~50% chance / formal permission. <strong>Might</strong> = ~20% chance ('शायद ही').",
       formulas: [
@@ -1371,7 +1550,7 @@ function getStructures(v) {
       ]
     },
     {
-      id: "must", cat: "Modal Verb", short: "Must", title: "22. Must (Strong Rule / Certainty)",
+      id: "must", cat: "Modal Verb", short: "Must", title: "23. Must (Strong Rule / Certainty)",
       badge: "जरूर / अवश्य चाहिए",
       compare: "Higher certainty or obligation than <strong>should</strong>. 'Must not' = strictly forbidden.",
       formulas: [
@@ -1386,13 +1565,13 @@ function getStructures(v) {
         [`You must ${v1} ${objEn}.`, `तुम्हें ज़रूर ${objHi} ${hi}ना चाहिए।`, `He must have ${v3} ${objEn}.`, `उसने ज़रूर ${objHi} ${hiPast} होगा।`],
         [`You must not ${v1} ${objEn}.`, `तुम्हें ${objHi} बिल्कुल नहीं ${hi}ना चाहिए।`, `We must not ${v1} ${objEn}.`, `हमें ${objHi} बिल्कुल नहीं ${hi}ना चाहिए।`],
         [`Must I ${v1} ${objEn}?`, `क्या मुझे ज़रूर ${objHi} ${hi}ना होगा?`, `Must we ${v1} ${objEn}?`, `क्या हमें ज़रूर ${objHi} ${hi}ना होगा?`],
-        [`Must you not ${v1} ${objEn}?`, `क्या तुम्हें ज़रूर नहीं ${hi}ना चाहिए?`, `Must he not ${v1} ${objEn}?`, `क्या उसे ज़रूर नहीं ${hi}ना चाहिए?`],
-        [`Where must I ${v1} ${objEn}?`, `मुझे ज़रूर ${objHi} कहाँ ${hi}ना होगा?`, `When must we ${v1} ${objEn}?`, `हमें ज़रूर कब ${hi}ना होगा?`],
-        [`Why must I not ${v1} ${objEn}?`, `मुझे बिल्कुल क्यों नहीं ${hi}ना चाहिए?`, `Why must we not ${v1} ${objEn}?`, `हमें बिल्कुल क्यों नहीं ${hi}ना चाहिए?`]
+        [`Must you not ${v1} ${objEn}?`, `क्या तुम्हें ${objHi} ज़रूर नहीं ${hi}ना चाहिए?`, `Must he not ${v1} ${objEn}?`, `क्या उसे ${objHi} ज़रूर नहीं ${hi}ना चाहिए?`],
+        [`Where must I ${v1} ${objEn}?`, `मुझे ज़रूर ${objHi} कहाँ ${hi}ना होगा?`, `When must we ${v1} ${objEn}?`, `हमें ज़रूर ${objHi} कब ${hi}ना होगा?`],
+        [`Why must I not ${v1} ${objEn}?`, `मुझे ${objHi} बिल्कुल क्यों नहीं ${hi}ना चाहिए?`, `Why must we not ${v1} ${objEn}?`, `हमें ${objHi} बिल्कुल क्यों नहीं ${hi}ना चाहिए?`]
       ]
     },
     {
-      id: "have-had-to", cat: "Semi-Modal", short: "Have to / Had to", title: "23. Have to / Had to (Compulsion)",
+      id: "have-had-to", cat: "Semi-Modal", short: "Have to / Had to", title: "24. Have to / Had to (Compulsion)",
       badge: "करना पड़ता है / पड़ा",
       compare: "Forced or necessary action. Compare with <strong>am to</strong> (gentle schedule/plan).",
       formulas: [
@@ -1416,18 +1595,42 @@ function getStructures(v) {
 }
 
 function getActivePassiveRows(v) {
-  const { v1, v2, v3, ving, hi, objEn, objHi, hiPast, hiFutI } = v;
-  const Obj = objEn.charAt(0).toUpperCase() + objEn.slice(1);
+  const { v1, v2, v3, ving, hi, objEn, objHi, hiPast } = v;
+  const subjMap = {
+    'him': 'He', 'her': 'She', 'me': 'I', 'them': 'They', 'us': 'We', 'you': 'You'
+  };
+  const Obj = subjMap[objEn.toLowerCase()] || (objEn.charAt(0).toUpperCase() + objEn.slice(1));
+
+  // Accurate natural Hindi passive forms for feminine "मदद" (help)
+  if (v1 === 'help') {
+    return [
+      ["Present Simple", `I ${v1} ${objEn}.`, `मैं ${objHi} ${hi}ता हूँ।`, `${Obj} is ${v3} by me.`, `${objHi} मेरे द्वारा मदद की जाती है।`, "is/am/are + V3"],
+      ["Past Simple", `I ${v2} ${objEn}.`, `मैंने ${objHi} ${hiPast}।`, `${Obj} was ${v3} by me.`, `${objHi} मेरे द्वारा मदद की गई।`, "was/were + V3"],
+      ["Future Simple", `I will ${v1} ${objEn}.`, `मैं ${objHi} मदद करूँगा।`, `${Obj} will be ${v3} by me.`, `${objHi} मेरे द्वारा मदद की जाएगी।`, "will be + V3"],
+      ["Present Cont.", `I am ${ving} ${objEn}.`, `मैं ${objHi} ${hi} रहा हूँ।`, `${Obj} is being ${v3} by me.`, `${objHi} मेरे द्वारा मदद की जा रही है।`, "is/am/are + being + V3"],
+      ["Past Cont.", `I was ${ving} ${objEn}.`, `मैं ${objHi} ${hi} रहा था।`, `${Obj} was being ${v3} by me.`, `${objHi} मेरे द्वारा मदद की जा रही थी।`, "was/were + being + V3"],
+      ["Present Perfect", `I have ${v3} ${objEn}.`, `मैंने ${objHi} मदद कर दी है।`, `${Obj} has been ${v3} by me.`, `${objHi} मेरे द्वारा मदद की गई है।`, "has/have + been + V3"],
+      ["Past Perfect", `I had ${v3} ${objEn}.`, `मैंने ${objHi} मदद कर दी थी।`, `${Obj} had been ${v3} by me.`, `${objHi} मेरे द्वारा मदद की गई थी।`, "had + been + V3"],
+      ["Infinitive (is to)", `I am to ${v1} ${objEn}.`, `मुझे ${objHi} मदद करनी है।`, `${Obj} is to be ${v3} by me.`, `${objHi} मेरे द्वारा मदद की जानी है।`, "is/am/are + to be + V3"],
+      ["Modal (Should)", `I should ${v1} ${objEn}.`, `मुझे ${objHi} मदद करनी चाहिए।`, `${Obj} should be ${v3} by me.`, `${objHi} मेरे द्वारा मदद की जानी चाहिए।`, "should be + V3"],
+      ["Modal (Would)", `I would ${v1} ${objEn}.`, `मैं ${objHi} मदद करता।`, `${Obj} would be ${v3} by me.`, `${objHi} मेरे द्वारा मदद की जाती।`, "would be + V3"],
+      ["Modal (Can)", `I can ${v1} ${objEn}.`, `मैं ${objHi} मदद कर सकता हूँ।`, `${Obj} can be ${v3} by me.`, `${objHi} मेरे द्वारा मदद की जा सकती है।`, "can be + V3"],
+      ["Modal (Must)", `I must ${v1} ${objEn}.`, `मुझे ज़रूर ${objHi} मदद करनी चाहिए।`, `${Obj} must be ${v3} by me.`, `${objHi} मेरे द्वारा ज़रूर मदद की जानी चाहिए।`, "must be + V3"],
+      ["Past Modal", `I should have ${v3} ${objEn}.`, `मुझे ${objHi} मदद करनी चाहिए थी।`, `${Obj} should have been ${v3}.`, `${objHi} मदद की जानी चाहिए थी।`, "should have been + V3"]
+    ];
+  }
+
   return [
     ["Present Simple", `I ${v1} ${objEn}.`, `मैं ${objHi} ${hi}ता हूँ।`, `${Obj} is ${v3} by me.`, `${objHi} मेरे द्वारा ${hiPast} जाता है।`, "is/am/are + V3"],
     ["Past Simple", `I ${v2} ${objEn}.`, `मैंने ${objHi} ${hiPast}।`, `${Obj} was ${v3} by me.`, `${objHi} मेरे द्वारा ${hiPast} गया।`, "was/were + V3"],
-    ["Future Simple", `I will ${v1} ${objEn}.`, `मैं ${objHi} ${hiFutI}।`, `${Obj} will be ${v3} by me.`, `${objHi} मेरे द्वारा ${hiPast} जाएगा।`, "will be + V3"],
+    ["Future Simple", `I will ${v1} ${objEn}.`, `मैं ${objHi} ${v.hiFutI}।`, `${Obj} will be ${v3} by me.`, `${objHi} मेरे द्वारा ${hiPast} जाएगा।`, "will be + V3"],
     ["Present Cont.", `I am ${ving} ${objEn}.`, `मैं ${objHi} ${hi} रहा हूँ।`, `${Obj} is being ${v3} by me.`, `${objHi} मेरे द्वारा ${hiPast} जा रहा है।`, "is/am/are + being + V3"],
     ["Past Cont.", `I was ${ving} ${objEn}.`, `मैं ${objHi} ${hi} रहा था।`, `${Obj} was being ${v3} by me.`, `${objHi} मेरे द्वारा ${hiPast} जा रहा था।`, "was/were + being + V3"],
     ["Present Perfect", `I have ${v3} ${objEn}.`, `मैंने ${objHi} ${hi} लिया है।`, `${Obj} has been ${v3} by me.`, `${objHi} मेरे द्वारा ${hi} दिया गया है।`, "has/have + been + V3"],
     ["Past Perfect", `I had ${v3} ${objEn}.`, `मैंने ${objHi} ${hi} लिया था।`, `${Obj} had been ${v3} by me.`, `${objHi} मेरे द्वारा ${hi} दिया गया था।`, "had + been + V3"],
     ["Infinitive (is to)", `I am to ${v1} ${objEn}.`, `मुझे ${objHi} ${hi}ना है।`, `${Obj} is to be ${v3} by me.`, `${objHi} मेरे द्वारा ${hiPast} जाना है।`, "is/am/are + to be + V3"],
     ["Modal (Should)", `I should ${v1} ${objEn}.`, `मुझे ${objHi} ${hi}ना चाहिए।`, `${Obj} should be ${v3} by me.`, `${objHi} मेरे द्वारा ${hiPast} जाना चाहिए।`, "should be + V3"],
+    ["Modal (Would)", `I would ${v1} ${objEn}.`, `मैं ${objHi} ${hi}ता।`, `${Obj} would be ${v3} by me.`, `${objHi} मेरे द्वारा ${hiPast} जाता।`, "would be + V3"],
     ["Modal (Can)", `I can ${v1} ${objEn}.`, `मैं ${objHi} ${hi} सकता हूँ।`, `${Obj} can be ${v3} by me.`, `${objHi} मेरे द्वारा ${hiPast} जा सकता है।`, "can be + V3"],
     ["Modal (Must)", `I must ${v1} ${objEn}.`, `मुझे ज़रूर ${objHi} ${hi}ना चाहिए।`, `${Obj} must be ${v3} by me.`, `${objHi} मेरे द्वारा ज़रूर ${hiPast} जाना चाहिए।`, "must be + V3"],
     ["Past Modal", `I should have ${v3} ${objEn}.`, `मुझे ${objHi} ${hi}ना चाहिए था।`, `${Obj} should have been ${v3}.`, `${objHi} ${hiPast} जाना चाहिए था।`, "should have been + V3"]
@@ -1457,9 +1660,10 @@ function getOneVerbMatrix(v) {
     ["should-have", "18. Should have + V3", `I should have ${v3} ${objEn}.`, `मुझे ${objHi} ${hi}ना चाहिए था।`, "Past regret"],
     ["can", "19. Can", `I can ${v1} ${objEn}.`, `मैं ${objHi} ${hi} सकता हूँ।`, "Present ability"],
     ["could", "20. Could", `I could ${v1} ${objEn}.`, `मैं ${objHi} ${hi} सकता था।`, "Past ability / polite ask"],
-    ["may-might", "21. May / Might", `I may ${v1} ${objEn}.`, `शायद मैं ${objHi} ${hiMayI}।`, "Possibility / permission"],
-    ["must", "22. Must", `I must ${v1} ${objEn}.`, `मुझे ज़रूर ${objHi} ${hi}ना चाहिए।`, "Strong rule / certainty"],
-    ["have-had-to", "23. Have to / Had to", `I have to ${v1} ${objEn}.`, `मुझे ${objHi} ${hi}ना पड़ता है।`, "Compulsion / necessity"]
+    ["would", "21. Would", `I would ${v1} ${objEn}.`, `मैं ${objHi} ${hi}ता / ${hiFutI}।`, "Polite ask / imaginary"],
+    ["may-might", "22. May / Might", `I may ${v1} ${objEn}.`, `शायद मैं ${objHi} ${hiMayI}।`, "Possibility / permission"],
+    ["must", "23. Must", `I must ${v1} ${objEn}.`, `मुझे ज़रूर ${objHi} ${hi}ना चाहिए।`, "Strong rule / certainty"],
+    ["have-had-to", "24. Have to / Had to", `I have to ${v1} ${objEn}.`, `मुझे ${objHi} ${hi}ना पड़ता है।`, "Compulsion / necessity"]
   ];
   return rows.filter(r => isTopicVisible(r[0])).map(r => r.slice(1));
 }
@@ -1613,15 +1817,26 @@ document.getElementById('themeToggleBtn').addEventListener('click', () => {
   updateThemeBtn();
 });
 
+const BTN_IDLE_CLS = 'px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-semibold hover:bg-slate-50 dark:hover:bg-slate-700 transition whitespace-nowrap';
+const BTN_HI_ACTIVE_CLS = 'px-3 py-1.5 rounded-lg border border-teal-600 bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-semibold transition whitespace-nowrap shadow-sm';
+const BTN_EN_ACTIVE_CLS = 'px-3 py-1.5 rounded-lg border border-blue-600 bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold transition whitespace-nowrap shadow-sm';
+
 const thb = document.getElementById('toggleHindiBtn');
 thb.addEventListener('click', () => {
   document.body.classList.toggle('hide-hindi');
   const h = document.body.classList.contains('hide-hindi');
   thb.textContent = h ? 'Show Hindi' : 'Hide Hindi';
-  thb.classList.toggle('bg-teal-600', h);
-  thb.classList.toggle('text-white', h);
-  thb.classList.toggle('border-teal-600', h);
+  thb.className = h ? BTN_HI_ACTIVE_CLS : BTN_IDLE_CLS;
   showToast(h ? 'Hindi hidden — hover or tap text to peek!' : 'Hindi visible');
+});
+
+const teb = document.getElementById('toggleEnglishBtn');
+teb.addEventListener('click', () => {
+  document.body.classList.toggle('hide-english');
+  const h = document.body.classList.contains('hide-english');
+  teb.textContent = h ? 'Show English' : 'Hide English';
+  teb.className = h ? BTN_EN_ACTIVE_CLS : BTN_IDLE_CLS;
+  showToast(h ? 'English hidden — hover or tap text to peek!' : 'English visible');
 });
 
 /* ================= TABS ================= */
@@ -1681,6 +1896,9 @@ function selectVerb(idx) {
   renderVerbChips();
   renderAllContent();
   renderFlashcard();
+  if (!wlUseRandomVerbs) buildWritingItems(false);
+  else document.getElementById('wlActiveVerbName').textContent = v.v1;
+  renderBeHaveTab();
 }
 
 document.getElementById('verbSearchInput').addEventListener('input', e => {
@@ -1737,6 +1955,7 @@ function toggleTopicTick(id, checked) {
   saveStore('eng_v6_selected_topics', selectedTopics);
   renderTickFilters();
   renderAllContent();
+  buildWritingItems(false);
 }
 function applyTickPreset(preset) {
   const all = getStructures(V());
@@ -1749,6 +1968,7 @@ function applyTickPreset(preset) {
   saveStore('eng_v6_selected_topics', selectedTopics);
   renderTickFilters();
   renderAllContent();
+  buildWritingItems(false);
 }
 function renderTickFilters() {
   const structs = getStructures(V());
@@ -1851,14 +2071,14 @@ function renderAllContent() {
                   ${showF ? `<td class="p-2.5 min-w-[200px]"><div class="flex flex-wrap items-center gap-0.5">${tokHtml(s.formulas[ri])}</div></td>` : ''}
                   <td class="p-2.5">
                     <div class="flex justify-between items-start gap-2">
-                      <span class="font-semibold">${r[0]}</span>
+                      <span class="en-text font-semibold">${r[0]}</span>
                       <button type="button" onclick="speak('${escAttr(r[0])}')" class="shrink-0 px-1.5 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-xs hover:bg-indigo-100">🔊</button>
                     </div>
                     <span class="hindi-text block text-xs mt-0.5">${r[1]}</span>
                   </td>
                   <td class="p-2.5">
                     <div class="flex justify-between items-start gap-2">
-                      <span class="font-semibold">${r[2]}</span>
+                      <span class="en-text font-semibold">${r[2]}</span>
                       <button type="button" onclick="speak('${escAttr(r[2])}')" class="shrink-0 px-1.5 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-xs hover:bg-indigo-100">🔊</button>
                     </div>
                     <span class="hindi-text block text-xs mt-0.5">${r[3]}</span>
@@ -1906,7 +2126,7 @@ function renderAllContent() {
                   <td class="p-2.5"><div class="flex flex-wrap items-center gap-0.5">${tokHtml(s.formulas[ri])}</div></td>
                   <td class="p-2.5">
                     <div class="flex items-center justify-between gap-2">
-                      <span class="font-semibold">${s.rows[ri][0]}</span>
+                      <span class="en-text font-semibold">${s.rows[ri][0]}</span>
                       <button type="button" onclick="speak('${escAttr(s.rows[ri][0])}')" class="shrink-0 px-1.5 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-xs">🔊</button>
                     </div>
                   </td>
@@ -1926,7 +2146,7 @@ function renderAllContent() {
     'Present Cont.':'is-am-are','Past Cont.':'was-were-ing',
     'Present Perfect':'has-have','Past Perfect':'had-v3',
     'Infinitive (is to)':'be-to-present','Modal (Should)':'should',
-    'Modal (Can)':'can','Modal (Must)':'must','Past Modal':'should-have'
+    'Modal (Would)':'would','Modal (Can)':'can','Modal (Must)':'must','Past Modal':'should-have'
   };
   const apRows = getActivePassiveRows(v).filter(r => isTopicVisible(apMap[r[0]] || ''));
   document.getElementById('passiveFormulaSheetBody').innerHTML = apRows.map(r => `
@@ -1935,7 +2155,7 @@ function renderAllContent() {
       <td class="p-2.5 font-mono text-xs font-bold text-teal-700 dark:text-teal-300">Obj + ${r[5]}</td>
       <td class="p-2.5">
         <div class="flex justify-between items-center gap-2">
-          <span class="font-semibold">${r[3]}</span>
+          <span class="en-text font-semibold">${r[3]}</span>
           <button type="button" onclick="speak('${escAttr(r[3])}')" class="px-1.5 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-xs">🔊</button>
         </div>
       </td>
@@ -1947,11 +2167,11 @@ function renderAllContent() {
     <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
       <td class="p-2.5 font-bold whitespace-nowrap">${r[0]}</td>
       <td class="p-2.5">
-        <div class="flex justify-between items-start gap-2"><span class="font-semibold">${r[1]}</span><button type="button" onclick="speak('${escAttr(r[1])}')" class="px-1.5 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-xs">🔊</button></div>
+        <div class="flex justify-between items-start gap-2"><span class="en-text font-semibold">${r[1]}</span><button type="button" onclick="speak('${escAttr(r[1])}')" class="px-1.5 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-xs">🔊</button></div>
         <span class="hindi-text block text-xs mt-0.5">${r[2]}</span>
       </td>
       <td class="p-2.5">
-        <div class="flex justify-between items-start gap-2"><span class="font-semibold">${r[3]}</span><button type="button" onclick="speak('${escAttr(r[3])}')" class="px-1.5 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-xs">🔊</button></div>
+        <div class="flex justify-between items-start gap-2"><span class="en-text font-semibold">${r[3]}</span><button type="button" onclick="speak('${escAttr(r[3])}')" class="px-1.5 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-xs">🔊</button></div>
         <span class="hindi-text block text-xs mt-0.5">${r[4]}</span>
       </td>
       <td class="p-2.5 font-mono text-xs font-bold text-teal-700 dark:text-teal-300 whitespace-nowrap">${r[5]}</td>
@@ -1962,7 +2182,7 @@ function renderAllContent() {
     <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
       <td class="p-2.5 font-bold whitespace-nowrap">${r[0]}</td>
       <td class="p-2.5">
-        <div class="flex justify-between items-center gap-2"><span class="font-semibold">${r[1]}</span><button type="button" onclick="speak('${escAttr(r[1])}')" class="px-1.5 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-xs">🔊</button></div>
+        <div class="flex justify-between items-center gap-2"><span class="en-text font-semibold">${r[1]}</span><button type="button" onclick="speak('${escAttr(r[1])}')" class="px-1.5 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-xs">🔊</button></div>
       </td>
       <td class="p-2.5"><span class="hindi-text text-xs sm:text-sm">${r[2]}</span></td>
       <td class="p-2.5 text-xs text-slate-500 dark:text-slate-400">${r[3]}</td>
@@ -2393,7 +2613,7 @@ function renderSpeakingStudioTables() {
     <tr>
       <td class="p-2.5 font-bold whitespace-nowrap">${r[0]}</td>
       <td class="p-2.5 font-mono text-xs font-bold text-teal-700 dark:text-teal-300">${r[1]}</td>
-      <td class="p-2.5"><div class="flex justify-between gap-2"><span class="font-semibold">${r[2]}</span><button type="button" onclick="speak('${escAttr(r[2])}')" class="px-1.5 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950/60 text-xs">🔊</button></div></td>
+      <td class="p-2.5"><div class="flex justify-between gap-2"><span class="en-text font-semibold">${r[2]}</span><button type="button" onclick="speak('${escAttr(r[2])}')" class="px-1.5 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950/60 text-xs">🔊</button></div></td>
       <td class="p-2.5"><span class="hindi-text text-xs">${r[3]}</span></td>
     </tr>
   `).join('');
@@ -2591,6 +2811,514 @@ function updateStats() {
   document.getElementById('wrongCountBadge').textContent = wrong;
 }
 
+/* ================= TAB 9: WRITING LAB ================= */
+let wlUseRandomVerbs = true;
+let wlShowTenseGlobal = false;
+let wlShowFormulaGlobal = false;
+let wlShowAnswerGlobal = false;
+let wlItems = []; // [{ structId, verbIdx, rowIdx, pairIdx, userText, checked, isCorrect, showTense, showFormula, showAnswer }]
+
+function getVerbObjByIdx(idx) {
+  const [v1, v1s, v2, v3, ving, hi, objEn, objHi, cat] = verbs50[idx];
+  const [hiPast, hiFutI, hiFutShe, hiFutYou, hiMayI, hiMightHe] = HI_CONJ[v1] || [hi+'ा', hi+'ूँगा', hi+'ेगी', hi+'ोगे', hi+'ूँ', hi+'े'];
+  return { v1, v1s, v2, v3, ving, hi, objEn, objHi, cat, hiPast, hiFutI, hiFutShe, hiFutYou, hiMayI, hiMightHe };
+}
+
+function normalizeEn(str) {
+  let t = String(str || '').toLowerCase().trim();
+  t = t.replace(/[’‘]/g, "'");
+  const contractions = [
+    [/\bdon't\b/g, 'do not'], [/\bdoesn't\b/g, 'does not'], [/\bdidn't\b/g, 'did not'],
+    [/\bisn't\b/g, 'is not'], [/\baren't\b/g, 'are not'], [/\bwasn't\b/g, 'was not'],
+    [/\bweren't\b/g, 'were not'], [/\bhaven't\b/g, 'have not'], [/\bhasn't\b/g, 'has not'],
+    [/\bhadn't\b/g, 'had not'], [/\bwon't\b/g, 'will not'], [/\bcan't\b/g, 'cannot'],
+    [/\bcouldn't\b/g, 'could not'], [/\bshouldn't\b/g, 'should not'], [/\bwouldn't\b/g, 'would not'],
+    [/\bmustn't\b/g, 'must not'], [/\bi'm\b/g, 'i am'], [/\bi'll\b/g, 'i will'],
+    [/\bi've\b/g, 'i have'], [/\bi'd\b/g, 'i would']
+  ];
+  contractions.forEach(([re, rep]) => { t = t.replace(re, rep); });
+  return t.replace(/[.,!?;:"'()]/g, '').replace(/\s+/g, ' ').trim();
+}
+
+function buildWritingItems(shuffleOrder) {
+  const activeStructs = getStructures(V()).filter(st => isTopicVisible(st.id));
+  const typeVal = document.getElementById('wlTypeSelect').value;
+  let items = activeStructs.map(st => {
+    const verbIdx = wlUseRandomVerbs ? Math.floor(Math.random() * verbs50.length) : currentIdx;
+    const rowIdx = typeVal === 'random' ? Math.floor(Math.random() * 6) : parseInt(typeVal, 10);
+    const pairIdx = Math.random() < 0.5 ? 0 : 1; // 0 -> cols 0,1; 1 -> cols 2,3
+    return {
+      structId: st.id,
+      verbIdx,
+      rowIdx,
+      pairIdx,
+      userText: '',
+      checked: false,
+      isCorrect: false,
+      showTense: false,
+      showFormula: false,
+      showAnswer: false
+    };
+  });
+  if (shuffleOrder) {
+    for (let i = items.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [items[i], items[j]] = [items[j], items[i]];
+    }
+  }
+  wlItems = items;
+  document.getElementById('wlScoreBanner').classList.add('hidden');
+  renderWritingLab();
+}
+
+function getWlItemData(item) {
+  const vObj = getVerbObjByIdx(item.verbIdx);
+  const st = getStructures(vObj).find(x => x.id === item.structId) || getStructures(vObj)[0];
+  const row = st.rows[item.rowIdx];
+  const en = item.pairIdx === 0 ? row[0] : row[2];
+  const hi = item.pairIdx === 0 ? row[1] : row[3];
+  const sType = SENTENCE_TYPES[item.rowIdx];
+  const formula = st.formulas[item.rowIdx];
+  return { vObj, st, en, hi, sType, formula };
+}
+
+function renderWritingLab() {
+  document.getElementById('wlActiveVerbName').textContent = V().v1;
+  const container = document.getElementById('wlContainer');
+  if (!wlItems.length) {
+    container.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-8 text-center text-sm text-slate-500">No topics selected in the Focus Filter above.</div>`;
+    return;
+  }
+
+  container.innerHTML = wlItems.map((item, i) => {
+    const { vObj, st, en, hi, sType, formula } = getWlItemData(item);
+    const showT = wlShowTenseGlobal || item.showTense;
+    const showF = wlShowFormulaGlobal || item.showFormula;
+    const showA = wlShowAnswerGlobal || item.showAnswer;
+    const cardBorder = item.checked
+      ? (item.isCorrect ? 'border-emerald-400 dark:border-emerald-600' : 'border-rose-400 dark:border-rose-600')
+      : 'border-slate-200 dark:border-slate-800';
+    const cardBg = item.checked
+      ? (item.isCorrect ? 'bg-emerald-50/40 dark:bg-emerald-950/20' : 'bg-rose-50/40 dark:bg-rose-950/20')
+      : 'bg-white dark:bg-slate-900';
+
+    return `
+      <div class="${cardBg} rounded-2xl border ${cardBorder} shadow-sm p-4 sm:p-5 transition">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="px-2 py-0.5 rounded-full bg-slate-900 text-white dark:bg-blue-600 text-[11px] font-bold">#${i + 1}</span>
+            <span class="px-2 py-0.5 rounded-full bg-teal-50 dark:bg-teal-950/50 text-teal-800 dark:text-teal-300 border border-teal-200 dark:border-teal-800 text-[11px] font-bold">
+              Verb: ${vObj.v1} (${vObj.hi}ना)
+            </span>
+            ${showT ? `
+              <span class="px-2 py-0.5 rounded-full bg-blue-100 dark:bg-blue-900/50 text-blue-800 dark:text-blue-200 text-[11px] font-bold">${st.short}</span>
+              <span class="px-2 py-0.5 rounded-full bg-purple-100 dark:bg-purple-900/50 text-purple-800 dark:text-purple-200 text-[11px] font-bold">${sType[0]}</span>
+            ` : ''}
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" onclick="wlSwitchVerb(${i})" title="Switch to another random verb" class="px-2 py-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-[11px] font-semibold hover:bg-slate-100 dark:hover:bg-slate-700 transition">↻ Verb</button>
+            <button type="button" onclick="wlToggleCardField(${i}, 'showTense')" class="px-2 py-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-[11px] font-semibold hover:bg-slate-100 dark:hover:bg-slate-700 transition">${showT ? 'Hide' : 'Show'} Tense</button>
+            <button type="button" onclick="wlToggleCardField(${i}, 'showFormula')" class="px-2 py-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-[11px] font-semibold hover:bg-slate-100 dark:hover:bg-slate-700 transition">${showF ? 'Hide' : 'Show'} Formula</button>
+            <button type="button" onclick="wlToggleCardField(${i}, 'showAnswer')" class="px-2 py-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-[11px] font-semibold hover:bg-slate-100 dark:hover:bg-slate-700 transition">${showA ? 'Hide' : 'Show'} Answer</button>
+          </div>
+        </div>
+
+        <div class="text-base sm:text-lg font-bold text-orange-900 dark:text-orange-200 mb-2">${hi}</div>
+
+        ${showF ? `<div class="mb-2.5 p-2 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 flex flex-wrap items-center gap-0.5"><span class="text-[11px] font-bold text-slate-500 mr-1.5">Formula:</span>${tokHtml(formula)}</div>` : ''}
+
+        <div class="flex flex-col sm:flex-row gap-2">
+          <textarea rows="1" id="wlInput-${i}" oninput="wlUpdateInput(${i}, this.value)"
+            onkeydown="if(event.key==='Enter' && !event.shiftKey){ event.preventDefault(); wlCheckOne(${i}); }"
+            placeholder="Type your English sentence here..."
+            class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-500 resize-y">${item.userText.replace(/</g,'&lt;').replace(/>/g,'&gt;')}</textarea>
+          <div class="flex gap-1.5 shrink-0">
+            <button type="button" onclick="wlCheckOne(${i})" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold transition">Check</button>
+            <button type="button" onclick="speak('${escAttr(en)}')" title="Hear correct pronunciation" class="px-3 py-2 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-sm hover:bg-indigo-100 transition">🔊</button>
+          </div>
+        </div>
+
+        ${item.checked ? `
+          <div class="mt-2.5 p-2.5 rounded-xl text-xs sm:text-sm ${item.isCorrect ? 'bg-emerald-100/80 dark:bg-emerald-950/50 text-emerald-900 dark:text-emerald-200' : 'bg-rose-100/80 dark:bg-rose-950/50 text-rose-900 dark:text-rose-200'}">
+            ${item.isCorrect
+              ? `✅ <strong>Correct!</strong> "${en}"`
+              : `❌ <strong>Not quite.</strong> Correct sentence: <strong class="underline">${en}</strong>`
+            }
+          </div>
+        ` : ''}
+
+        ${showA && !item.checked ? `
+          <div class="mt-2.5 p-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 text-xs sm:text-sm text-amber-900 dark:text-amber-200">
+            <strong>Correct Answer:</strong> ${en}
+          </div>
+        ` : ''}
+      </div>
+    `;
+  }).join('');
+}
+
+function wlUpdateInput(i, val) {
+  wlItems[i].userText = val;
+}
+function wlToggleCardField(i, field) {
+  wlItems[i][field] = !wlItems[i][field];
+  renderWritingLab();
+}
+function wlSwitchVerb(i) {
+  let next = Math.floor(Math.random() * verbs50.length);
+  if (next === wlItems[i].verbIdx) next = (next + 1) % verbs50.length;
+  wlItems[i].verbIdx = next;
+  wlItems[i].userText = '';
+  wlItems[i].checked = false;
+  wlItems[i].isCorrect = false;
+  renderWritingLab();
+}
+function wlCheckOne(i) {
+  const item = wlItems[i];
+  const { en } = getWlItemData(item);
+  item.checked = true;
+  item.isCorrect = normalizeEn(item.userText) === normalizeEn(en);
+  renderWritingLab();
+}
+function wlSubmitAll() {
+  let right = 0, wrong = 0, blank = 0;
+  wlItems.forEach(item => {
+    const { en } = getWlItemData(item);
+    if (!item.userText.trim()) {
+      blank++;
+      item.checked = true;
+      item.isCorrect = false;
+    } else {
+      item.checked = true;
+      item.isCorrect = normalizeEn(item.userText) === normalizeEn(en);
+      if (item.isCorrect) right++;
+      else wrong++;
+    }
+  });
+  const total = wlItems.length || 1;
+  const pct = Math.round((right / total) * 100);
+  document.getElementById('wlScoreCorrect').textContent = right;
+  document.getElementById('wlScoreTotal').textContent = wlItems.length;
+  document.getElementById('wlScorePct').textContent = `${pct}%`;
+  document.getElementById('wlCountRight').textContent = right;
+  document.getElementById('wlCountWrong').textContent = wrong;
+  document.getElementById('wlCountBlank').textContent = blank;
+  document.getElementById('wlScoreBar').style.width = `${pct}%`;
+  const banner = document.getElementById('wlScoreBanner');
+  banner.classList.remove('hidden');
+  renderWritingLab();
+  banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  showToast(`Submitted! Score: ${right} / ${wlItems.length} (${pct}%)`);
+}
+
+function updateWlToggleBtn(id, isOn, label) {
+  const btn = document.getElementById(id);
+  btn.textContent = isOn ? `Hide ${label}` : `Show ${label}`;
+  btn.className = isOn
+    ? 'px-2.5 py-1.5 rounded-lg border border-blue-600 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition shadow-sm'
+    : 'px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 text-xs font-semibold transition';
+}
+
+document.getElementById('wlToggleTenseBtn').addEventListener('click', () => {
+  wlShowTenseGlobal = !wlShowTenseGlobal;
+  updateWlToggleBtn('wlToggleTenseBtn', wlShowTenseGlobal, 'Tense');
+  renderWritingLab();
+});
+document.getElementById('wlToggleFormulaBtn').addEventListener('click', () => {
+  wlShowFormulaGlobal = !wlShowFormulaGlobal;
+  updateWlToggleBtn('wlToggleFormulaBtn', wlShowFormulaGlobal, 'Formula');
+  renderWritingLab();
+});
+document.getElementById('wlToggleAnswerBtn').addEventListener('click', () => {
+  wlShowAnswerGlobal = !wlShowAnswerGlobal;
+  updateWlToggleBtn('wlToggleAnswerBtn', wlShowAnswerGlobal, 'Answer');
+  renderWritingLab();
+});
+document.getElementById('wlVerbModeRandomBtn').addEventListener('click', () => {
+  wlUseRandomVerbs = true;
+  document.getElementById('wlVerbModeRandomBtn').className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white border border-indigo-600 transition';
+  document.getElementById('wlVerbModeActiveBtn').className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 transition';
+  buildWritingItems(false);
+});
+document.getElementById('wlVerbModeActiveBtn').addEventListener('click', () => {
+  wlUseRandomVerbs = false;
+  document.getElementById('wlVerbModeActiveBtn').className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white border border-indigo-600 transition';
+  document.getElementById('wlVerbModeRandomBtn').className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 transition';
+  buildWritingItems(false);
+});
+document.getElementById('wlTypeSelect').addEventListener('change', () => buildWritingItems(false));
+document.getElementById('wlRandomAllBtn').addEventListener('click', () => { buildWritingItems(true); showToast('Generated fresh random sentences!'); });
+document.getElementById('wlRandomBottomBtn').addEventListener('click', () => { buildWritingItems(true); document.getElementById('tab-writing').scrollIntoView({ behavior: 'smooth' }); });
+document.getElementById('wlSubmitTopBtn').addEventListener('click', wlSubmitAll);
+document.getElementById('wlSubmitBottomBtn').addEventListener('click', wlSubmitAll);
+document.getElementById('wlResetBtn').addEventListener('click', () => {
+  wlItems.forEach(item => { item.userText = ''; item.checked = false; item.isCorrect = false; });
+  document.getElementById('wlScoreBanner').classList.add('hidden');
+  renderWritingLab();
+  showToast('Writing Lab answers cleared.');
+});
+
+/* ================= TAB 10: BE / HAVE & COMPLETE MODAL FAMILY ================= */
+const bhObjects = [
+  ["a car", "एक कार"],
+  ["a laptop", "एक लैपटॉप"],
+  ["a good job", "एक अच्छी नौकरी"],
+  ["a house", "एक घर"],
+  ["time", "समय"],
+  ["money", "पैसे"],
+  ["a backup", "एक बैकअप"],
+  ["confidence", "आत्मविश्वास"]
+];
+const bhStates = [
+  ["careful", "सावधान"],
+  ["at home", "घर पर"],
+  ["ready", "तैयार"],
+  ["happy", "खुश"],
+  ["polite", "विनम्र"],
+  ["busy", "व्यस्त"],
+  ["honest", "ईमानदार"]
+];
+let bhObjIdx = 0;
+let bhAdjIdx = 0;
+let bhModalFilter = 'All';
+
+const MODAL_10_EXAMPLES = {"1. Should": [["You should wake up early.", "तुम्हें सुबह जल्दी उठना चाहिए।"], ["We should drink more water.", "हमें ज़्यादा पानी पीना चाहिए।"], ["He should call his parents.", "उसे अपने माता-पिता को कॉल करना चाहिए।"], ["She should read this book.", "उसे यह किताब पढ़नी चाहिए।"], ["You should save some money.", "तुम्हें कुछ पैसे बचाने चाहिए।"], ["They should arrive on time.", "उन्हें समय पर पहुँचना चाहिए।"], ["I should practice English daily.", "मुझे रोज़ इंग्लिश का अभ्यास करना चाहिए।"], ["You should check your email.", "तुम्हें अपना ईमेल जाँचना चाहिए।"], ["We should respect our elders.", "हमें बड़ों का सम्मान करना चाहिए।"], ["You should take a short break.", "तुम्हें एक छोटा ब्रेक लेना चाहिए।"]], "2. Should be": [["You should be careful while driving.", "गाड़ी चलाते समय तुम्हें सावधान रहना चाहिए।"], ["He should be at home right now.", "उसे अभी घर पर होना चाहिए।"], ["We should be polite to everyone.", "हमें सभी के प्रति विनम्र होना चाहिए।"], ["She should be proud of her work.", "उसे अपने काम पर गर्व होना चाहिए।"], ["You should be ready by 8 AM.", "तुम्हें सुबह 8 बजे तक तैयार होना चाहिए।"], ["Students should be honest.", "छात्रों को ईमानदार होना चाहिए।"], ["The room should be clean.", "कमरा साफ़ होना चाहिए।"], ["You should be patient.", "तुम्हें धैर्य रखना चाहिए / धीरजवाला होना चाहिए।"], ["They should be in the meeting.", "उन्हें मीटिंग में होना चाहिए।"], ["It should be easy to understand.", "यह समझने में आसान होना चाहिए।"]], "3. Should be + V-ing": [["You should be studying right now.", "तुम्हें अभी पढ़ रहा होना चाहिए।"], ["He should be working on the report.", "उसे रिपोर्ट पर काम कर रहा होना चाहिए।"], ["She should be sleeping at this hour.", "उसे इस समय सो रही होना चाहिए।"], ["We should be leaving soon.", "हमें जल्दी निकल रहा होना चाहिए।"], ["They should be practicing outside.", "उन्हें बाहर अभ्यास कर रहा होना चाहिए।"], ["I should be preparing for the interview.", "मुझे इंटरव्यू की तैयारी कर रहा होना चाहिए।"], ["You should be listening carefully.", "तुम्हें ध्यान से सुन रहा होना चाहिए।"], ["He should be checking the logs.", "उसे लॉग्स जाँच रहा होना चाहिए।"], ["She should be cooking dinner now.", "उसे अभी रात का खाना पका रही होना चाहिए।"], ["You should be saving for the trip.", "तुम्हें ट्रिप के लिए बचत कर रहा होना चाहिए।"]], "4. Should have been": [["You should have been more careful.", "तुम्हें ज़्यादा सावधान होना चाहिए था।"], ["He should have been at the office.", "उसे ऑफिस में होना चाहिए था।"], ["She should have been a doctor.", "उसे एक डॉक्टर होना चाहिए था।"], ["They should have been here by noon.", "उन्हें दोपहर तक यहाँ होना चाहिए था।"], ["I should have been more patient.", "मुझे थोड़ा और धैर्यवान होना चाहिए था।"], ["We should have been ready on time.", "हमें समय पर तैयार होना चाहिए था।"], ["The file should have been ready yesterday.", "फ़ाइल कल तक तैयार होनी चाहिए थी।"], ["You should have been honest with me.", "तुम्हें मेरे साथ ईमानदार होना चाहिए था।"], ["It should have been simple.", "यह आसान होना चाहिए था।"], ["He should have been polite to the guest.", "उसे मेहमान के साथ विनम्र होना चाहिए था।"]], "5. Should have been + V-ing": [["You should have been studying yesterday.", "तुम्हें कल पढ़ रहा होना चाहिए था।"], ["He should have been working on the bug.", "उसे बग पर काम कर रहा होना चाहिए था।"], ["She should have been listening to the class.", "उसे क्लास में सुन रही होना चाहिए था।"], ["They should have been waiting at the gate.", "उन्हें गेट पर इंतज़ार कर रहा होना चाहिए था।"], ["I should have been practicing regularly.", "मुझे नियमित अभ्यास कर रहा होना चाहिए था।"], ["We should have been saving money since 2023.", "हमें 2023 से पैसे बचा रहा होना चाहिए था।"], ["You should have been paying attention.", "तुम्हें ध्यान दे रहा होना चाहिए था।"], ["He should have been driving slowly.", "उसे धीरे गाड़ी चला रहा होना चाहिए था।"], ["She should have been resting after surgery.", "उसे सर्जरी के बाद आराम कर रही होना चाहिए था।"], ["They should have been wearing helmets.", "उन्हें हेलमेट पहने हुए होना चाहिए था।"]], "6. Should have + V3": [["You should have told me earlier.", "तुम्हें मुझे पहले बताना चाहिए था।"], ["I should have saved a backup.", "मुझे एक बैकअप सेव करना चाहिए था।"], ["He should have called his boss.", "उसे अपने बॉस को कॉल करना चाहिए था।"], ["She should have taken the medicine.", "उसे दवाई लेनी चाहिए थी।"], ["We should have left earlier.", "हमें पहले निकल जाना चाहिए था।"], ["They should have checked the ticket.", "उन्हें टिकट जाँच लेना चाहिए था।"], ["You should have asked a question.", "तुम्हें एक सवाल पूछना चाहिए था।"], ["I should have studied harder.", "मुझे ज़्यादा मेहनत से पढ़ना चाहिए था।"], ["She should have locked the door.", "उसे दरवाज़ा बंद करना चाहिए था।"], ["We should have followed the rules.", "हमें नियमों का पालन करना चाहिए था।"]], "7. Should have + noun": [["You should have a backup plan.", "तुम्हारे पास एक बैकअप प्लान होना चाहिए।"], ["Every driver should have a license.", "हर ड्राइवर के पास लाइसेंस होना चाहिए।"], ["She should have more confidence.", "उसके पास ज़्यादा आत्मविश्वास होना चाहिए।"], ["We should have a clear goal.", "हमारे पास एक साफ़ लक्ष्य होना चाहिए।"], ["He should have a good laptop.", "उसके पास एक अच्छा लैपटॉप होना चाहिए।"], ["You should have patience.", "तुम्हारे पास धैर्य होना चाहिए।"], ["They should have enough time.", "उनके पास पर्याप्त समय होना चाहिए।"], ["I should have a diary for notes.", "मेरे पास नोट्स के लिए एक डायरी होनी चाहिए।"], ["A team should have good communication.", "एक टीम के पास अच्छा संवाद होना चाहिए।"], ["You should have an umbrella today.", "आज तुम्हारे पास एक छाता होना चाहिए।"]], "8. Should have had": [["You should have had a car by now.", "अब तक तुम्हारे पास एक कार होनी चाहिए थी।"], ["He should have had more experience.", "उसके पास ज़्यादा अनुभव होना चाहिए था।"], ["She should have had breakfast before leaving.", "उसे निकलने से पहले नाश्ता कर लेना चाहिए था।"], ["We should have had a backup copy.", "हमारे पास एक बैकअप कॉपी होनी चाहिए थी।"], ["They should have had a better plan.", "उनके पास एक बेहतर प्लान होना चाहिए था।"], ["I should have had enough sleep last night.", "कल रात मुझे पर्याप्त नींद लेनी चाहिए थी।"], ["You should have had a valid ID.", "तुम्हारे पास एक वैध आईडी होनी चाहिए थी।"], ["He should have had the courage to speak.", "उसके पास बोलने का साहस होना चाहिए था।"], ["We should have had tea earlier.", "हमें पहले चाय पी लेनी चाहिए थी।"], ["She should have had a charger in her bag.", "उसके बैग में एक चार्जर होना चाहिए था।"]], "9. Should have to": [["You should have to finish this today.", "तुम्हें यह आज पूरा करना ही चाहिए।"], ["Everyone should have to follow the rules.", "हर किसी को नियमों का पालन करना ही चाहिए।"], ["He should have to apologize for that.", "उसे इसके लिए माफ़ी माँगनी ही चाहिए।"], ["We should have to keep a backup.", "हमें एक बैकअप रखना ही चाहिए।"], ["She should have to verify her email.", "उसे अपना ईमेल सत्यापित करना ही चाहिए।"], ["Drivers should have to wear seatbelts.", "ड्राइवरों को सीटबेल्ट पहननी ही चाहिए।"], ["They should have to pay the bill on time.", "उन्हें समय पर बिल भरना ही चाहिए।"], ["I should have to improve my speaking.", "मुझे अपनी स्पीकिंग सुधारनी ही चाहिए।"], ["You should have to check the logs first.", "तुम्हें पहले लॉग्स जाँचने ही चाहिए।"], ["Students should have to attend the class.", "छात्रों को क्लास अटेंड करनी ही चाहिए।"]], "10. Would": [["Would you please pass the water?", "कृपया क्या आप पानी पास करेंगे?"], ["He said he would come tomorrow.", "उसने कहा कि वह कल आएगा।"], ["Would you help me with this task?", "क्या आप इस काम में मेरी मदद करेंगे?"], ["I would travel the world if I were rich.", "अगर मैं अमीर होता तो दुनिया घूमता।"], ["Would you mind opening the window?", "क्या आपको खिड़की खोलने में कोई ऐतराज़ है?"], ["She promised she would call me.", "उसने वादा किया कि वह मुझे कॉल करेगी।"], ["Would you like some tea or coffee?", "क्या आप चाय या कॉफ़ी लेना चाहेंगे?"], ["I would never lie to you.", "मैं तुमसे कभी झूठ नहीं बोलूँगा।"], ["Would you repeat that, please?", "कृपया क्या आप इसे दोहराएँगे?"], ["They told us they would wait outside.", "उन्होंने हमें बताया कि वे बाहर इंतज़ार करेंगे।"]], "11. Would like to": [["I would like to order a coffee.", "मैं एक कॉफ़ी ऑर्डर करना पसंद करूँगा।"], ["She would like to learn Python.", "वह पायथन सीखना पसंद करेगी।"], ["Would you like to join us for lunch?", "क्या आप हमारे साथ लंच करना पसंद करेंगे?"], ["We would like to thank our team.", "हम अपनी टीम को धन्यवाद देना चाहेंगे।"], ["I would like to ask a question.", "मैं एक सवाल पूछना चाहूँगा।"], ["He would like to buy a new car.", "वह एक नई कार खरीदना पसंद करेगा।"], ["I would like to book a table for two.", "मैं दो लोगों के लिए एक टेबल बुक करना चाहूँगा।"], ["They would like to visit Goa.", "वे गोवा घूमना पसंद करेंगे।"], ["I would like to speak with the manager.", "मैं मैनेजर से बात करना चाहूँगा।"], ["Would you like to try this?", "क्या आप इसे आज़माना पसंद करेंगे?"]], "12. Would + V1 (Habit)": [["As a child, I would play cricket daily.", "बचपन में मैं रोज़ क्रिकेट खेला करता था।"], ["Every Sunday, we would visit grandma.", "हर रविवार हम दादी से मिलने जाया करते थे।"], ["He would always wake up at 5 AM.", "वह हमेशा सुबह 5 बजे उठा करता था।"], ["She would read stories every night.", "वह हर रात कहानियाँ पढ़ा करती थी।"], ["In college, we would drink tea together.", "कॉलेज में हम साथ चाय पिया करते थे।"], ["My father would walk in the park.", "मेरे पिताजी पार्क में टहला करते थे।"], ["They would laugh for hours.", "वे घंटों हँसा करते थे।"], ["I would forget my keys all the time.", "मैं हमेशा अपनी चाबियाँ भूल जाया करता था।"], ["We would study late before exams.", "हम परीक्षा से पहले देर रात तक पढ़ा करते थे।"], ["She would sing while cooking.", "वह खाना बनाते समय गाया करती थी।"]], "13. Would be + V-ing": [["He would be sleeping right now.", "वह अभी सो रहा होगा।"], ["She would be cooking dinner at 8 PM.", "वह रात 8 बजे खाना बना रही होगी।"], ["They would be waiting for us.", "वे हमारा इंतज़ार कर रहे होंगे।"], ["My friend would be driving to Pune.", "मेरा दोस्त पुणे गाड़ी चला रहा होगा।"], ["You would be working on the project.", "तुम प्रोजेक्ट पर काम कर रहे होंगे।"], ["The kids would be playing outside.", "बच्चे बाहर खेल रहे होंगे।"], ["He would be watching the match now.", "वह अभी मैच देख रहा होगा।"], ["She would be reading in her room.", "वह अपने कमरे में पढ़ रही होगी।"], ["We would be traveling this time tomorrow.", "हम कल इस समय यात्रा कर रहे होंगे।"], ["He would be attending the meeting.", "वह मीटिंग अटेंड कर रहा होगा।"]], "14. Would have + V3": [["He would have reached home by now.", "वह अब तक घर पहुँच चुका होगा।"], ["I would have helped you if you asked.", "अगर तुमने पूछा होता तो मैंने तुम्हारी मदद की होती।"], ["She would have finished the report.", "उसने रिपोर्ट पूरी कर ली होगी / चुकी होगी।"], ["They would have won the match.", "वे मैच जीत चुके होंगे / जीत गए होते।"], ["You would have seen this movie.", "तुमने यह फिल्म देखी होगी।"], ["He would have paid the bill already.", "उसने पहले ही बिल भर दिया होगा।"], ["If I had known, I would have called.", "अगर मुझे पता होता तो मैंने कॉल किया होता।"], ["She would have cooked food.", "उसने खाना पका लिया होगा।"], ["We would have saved a lot of time.", "हमने बहुत सारा समय बचा लिया होता।"], ["He would have forgotten the password.", "वह पासवर्ड भूल चुका होगा।"]], "15. Would have to": [["He would have to work late tonight.", "उसे आज रात देर तक काम करना पड़ता होगा / होगा।"], ["You would have to wake up early daily.", "तुम्हें रोज़ सुबह जल्दी उठना पड़ता होगा।"], ["She would have to cook for everyone.", "उसे सबके लिए खाना बनाना पड़ता होगा।"], ["They would have to travel by bus.", "उन्हें बस से यात्रा करनी पड़ती होगी।"], ["We would have to pay a fine.", "हमें जुर्माना भरना पड़ सकता था / पड़ता होगा।"], ["I would have to check it again.", "मुझे इसे फिर से जाँचना पड़ता होगा।"], ["He would have to wait in line.", "उसे लाइन में इंतज़ार करना पड़ता होगा।"], ["You would have to apologize.", "तुम्हें माफ़ी माँगनी पड़ती होगी।"], ["Students would have to submit on time.", "छात्रों को समय पर जमा करना पड़ता होगा।"], ["She would have to drive carefully.", "उसे सावधानी से गाड़ी चलानी पड़ती होगी।"]], "16. Can": [["I can speak English fluently.", "मैं धाराप्रवाह इंग्लिश बोल सकता हूँ।"], ["She can drive a car easily.", "वह आसानी से कार चला सकती है।"], ["Can you hear me clearly?", "क्या तुम मुझे साफ़ सुन सकते हो?"], ["We can fix this bug today.", "हम यह बग आज ठीक कर सकते हैं।"], ["He cannot swim very fast.", "वह बहुत तेज़ नहीं तैर सकता।"], ["I can lift this heavy box.", "मैं यह भारी डिब्बा उठा सकता हूँ।"], ["Can I use your charger?", "क्या मैं तुम्हारा चार्जर इस्तेमाल कर सकता हूँ?"], ["They can finish it before 5 PM.", "वे इसे शाम 5 बजे से पहले पूरा कर सकते हैं।"], ["You can call me anytime.", "तुम मुझे कभी भी कॉल कर सकते हो।"], ["She can solve this math puzzle.", "वह यह गणित की पहेली हल कर सकती है।"]], "17. Can be": [["This news can be true.", "यह खबर सच हो सकती है।"], ["He can be at the gym right now.", "वह अभी जिम में हो सकता है।"], ["Smoking can be harmful to health.", "धूम्रपान सेहत के लिए हानिकारक हो सकता है।"], ["Learning a new skill can be fun.", "एक नई स्किल सीखना मज़ेदार हो सकता है।"], ["It can be risky to go alone.", "अकेले जाना जोखिम भरा हो सकता है।"], ["She can be busy at this time.", "वह इस समय व्यस्त हो सकती है।"], ["Life can be unpredictable.", "ज़िंदगी अप्रत्याशित हो सकती है।"], ["The exam can be tough this year.", "इस साल परीक्षा कठिन हो सकती है।"], ["This chair can be comfortable.", "यह कुर्सी आरामदायक हो सकती है।"], ["Traffic can be heavy in the evening.", "शाम को ट्रैफिक ज़्यादा हो सकता है।"]], "18. Can be + V-ing": [["He can be sleeping right now.", "वह अभी सो रहा हो सकता है।"], ["She can be studying in the library.", "वह लाइब्रेरी में पढ़ रही हो सकती है।"], ["They can be watching the game.", "वे गेम देख रहे हो सकते हैं।"], ["My brother can be driving home.", "मेरा भाई घर गाड़ी चला रहा हो सकता है।"], ["You can be working from home today.", "तुम आज घर से काम कर रहे हो सकते हो।"], ["He can be waiting near the gate.", "वह गेट के पास इंतज़ार कर रहा हो सकता है।"], ["She can be cooking right now.", "वह अभी खाना पका रही हो सकती है।"], ["The kids can be playing upstairs.", "बच्चे ऊपर खेल रहे हो सकते हैं।"], ["He can be joking with you.", "वह तुमसे मज़ाक कर रहा हो सकता है।"], ["They can be talking on the phone.", "वे फोन पर बात कर रहे हो सकते हैं।"]], "19. Can have": [["Anyone can have a bad day.", "किसी का भी बुरा दिन हो सकता है।"], ["You can have this extra pen.", "तुम्हारे पास / तुम यह एक्स्ट्रा पेन रख सकते हो।"], ["He can have a second laptop.", "उसके पास दूसरा लैपटॉप हो सकता है।"], ["This app can have a few bugs.", "इस ऐप में कुछ बग्स हो सकते हैं।"], ["We can have lunch together.", "हम साथ लंच कर सकते हैं।"], ["She can have her own opinion.", "उसकी अपनी राय हो सकती है।"], ["You can have a car in two years.", "दो साल में तुम्हारे पास एक कार हो सकती है।"], ["Kids can have a lot of energy.", "बच्चों में बहुत ऊर्जा हो सकती है।"], ["He can have the keys in his bag.", "उसके बैग में चाबियाँ हो सकती हैं।"], ["Every plan can have risks.", "हर प्लान में जोखिम हो सकता है।"]], "20. Can't have + V3": [["He can't have stolen the money.", "उसने पैसे नहीं चुराए हो सकते।"], ["She can't have forgotten my birthday.", "वह मेरा जन्मदिन नहीं भूली हो सकती।"], ["You can't have finished so quickly!", "तुम इतनी जल्दी खत्म नहीं कर सके / किए हो सकते!"], ["They can't have left already.", "वे पहले ही नहीं गए हो सकते।"], ["He can't have seen us in the dark.", "उसने अँधेरे में हमें नहीं देखा हो सकता।"], ["It can't have rained here last night.", "कल रात यहाँ बारिश नहीं हुई हो सकती।"], ["She can't have said something rude.", "उसने कुछ गलत नहीं कहा हो सकता।"], ["I can't have made that mistake.", "मुझसे वह गलती नहीं हुई हो सकती।"], ["He can't have read all 500 pages.", "उसने सभी 500 पन्ने नहीं पढ़े हो सकते।"], ["They can't have missed the flight.", "उनकी फ़्लाइट नहीं छूटी हो सकती।"]], "21. Can have to": [["You can have to wait in traffic.", "तुम्हें ट्रैफिक में इंतज़ार करना पड़ सकता है।"], ["We can have to stay late today.", "हमें आज देर तक रुकना पड़ सकता है।"], ["He can have to pay extra charges.", "उसे एक्स्ट्रा चार्ज भरना पड़ सकता है।"], ["She can have to take a taxi.", "उसे टैक्सी लेनी पड़ सकती है।"], ["They can have to cancel the trip.", "उन्हें ट्रिप रद्द करनी पड़ सकती है।"], ["I can have to restart the laptop.", "मुझे लैपटॉप रीस्टार्ट करना पड़ सकता है।"], ["You can have to repeat the test.", "तुम्हें टेस्ट दोबारा देना पड़ सकता है।"], ["We can have to walk home.", "हमें पैदल घर जाना पड़ सकता है।"], ["He can have to work this weekend.", "उसे इस वीकेंड काम करना पड़ सकता है।"], ["She can have to show her ID card.", "उसे अपना आईडी कार्ड दिखाना पड़ सकता है।"]], "22. Could": [["I could run fast when I was young.", "जब मैं जवान था तो तेज़ दौड़ सकता था।"], ["Could you help me lift this?", "क्या आप इसे उठाने में मेरी मदद कर सकते हैं?"], ["She could not sleep last night.", "वह कल रात सो नहीं सकी।"], ["Could I borrow your notebook?", "क्या मैं तुम्हारी नोटबुक उधार ले सकता हूँ?"], ["We could hear the music clearly.", "हम संगीत साफ़ सुन सकते थे।"], ["Could you speak a bit slower?", "क्या आप थोड़ा धीरे बोल सकते हैं?"], ["He could solve it in two minutes.", "वह इसे दो मिनट में हल कर सकता था।"], ["I could not find my keys.", "मुझे मेरी चाबियाँ नहीं मिल सकीं।"], ["Could we meet tomorrow morning?", "क्या हम कल सुबह मिल सकते हैं?"], ["She could play the piano well.", "वह अच्छा पियानो बजा सकती थी।"]], "23. Could have + V3": [["You could have told me earlier.", "तुम मुझे पहले बता सकते थे।"], ["We could have won the match.", "हम मैच जीत सकते थे।"], ["I could have bought that phone.", "मैं वह फोन खरीद सकता था।"], ["He could have taken the earlier train.", "वह पहले वाली ट्रेन ले सकता था।"], ["She could have studied more.", "वह और ज़्यादा पढ़ सकती थी।"], ["They could have avoided the accident.", "वे हादसे से बच सकते थे।"], ["You could have called for help.", "तुम मदद के लिए कॉल कर सकते थे।"], ["I could have missed the flight.", "मेरी फ़्लाइट छूट सकती थी।"], ["He could have fixed it easily.", "वह इसे आसानी से ठीक कर सकता था।"], ["We could have stayed one more day.", "हम एक दिन और रुक सकते थे।"]], "24. Could have + noun": [["You could have a car soon.", "जल्द ही तुम्हारे पास एक कार हो सकती है।"], ["She could have a better job.", "उसके पास एक बेहतर नौकरी हो सकती थी / है।"], ["He could have a headache right now.", "उसे अभी सिरदर्द हो सकता है।"], ["We could have a meeting tomorrow.", "हमारी कल एक मीटिंग हो सकती है।"], ["You could have a great future here.", "यहाँ तुम्हारा शानदार भविष्य हो सकता है।"], ["They could have a backup plan.", "उनके पास एक बैकअप प्लान हो सकता है।"], ["I could have the file on my phone.", "मेरे फोन में वह फ़ाइल हो सकती है।"], ["This idea could have big impact.", "इस आइडिया का बड़ा असर हो सकता है।"], ["He could have two options.", "उसके पास दो विकल्प हो सकते हैं।"], ["You could have some rest now.", "तुम अब थोड़ा आराम कर सकते हो।"]], "25. Could be": [["It could be raining outside.", "बाहर बारिश हो रही हो सकती है।"], ["He could be the right person for this.", "वह इसके लिए सही व्यक्ति हो सकता है।"], ["This could be a big mistake.", "यह एक बड़ी गलती हो सकती है।"], ["She could be at her friend's house.", "वह अपनी दोस्त के घर हो सकती है।"], ["It could be cheaper online.", "यह ऑनलाइन सस्ता हो सकता है।"], ["You could be right about that.", "तुम उस बारे में सही हो सकते हो।"], ["That bag could be very heavy.", "वह बैग बहुत भारी हो सकता है।"], ["The shop could be closed today.", "आज दुकान बंद हो सकती है।"], ["He could be nervous before the call.", "कॉल से पहले वह घबराया हुआ हो सकता है।"], ["This shortcut could be faster.", "यह शॉर्टकट तेज़ हो सकता है।"]], "26. Could be + V-ing": [["She could be sleeping now.", "वह अभी सो रही हो सकती है।"], ["He could be traveling right now.", "वह अभी यात्रा कर रहा हो सकता है।"], ["They could be planning a surprise.", "वे कोई सरप्राइज़ प्लान कर रहे हो सकते हैं।"], ["You could be missing an important email.", "तुम एक ज़रूरी ईमेल मिस कर रहे हो सकते हो।"], ["He could be reading in the balcony.", "वह बालकनी में पढ़ रहा हो सकता है।"], ["She could be waiting for your reply.", "वह तुम्हारे जवाब का इंतज़ार कर रही हो सकती है।"], ["We could be heading the wrong way.", "हम गलत दिशा में जा रहे हो सकते हैं।"], ["The team could be testing the app.", "टीम ऐप टेस्ट कर रही हो सकती है।"], ["He could be fixing the bike.", "वह बाइक ठीक कर रहा हो सकता है।"], ["She could be listening to music.", "वह संगीत सुन रही हो सकती है।"]], "27. Could have to": [["We could have to reschedule the call.", "हमें कॉल दोबारा शेड्यूल करनी पड़ सकती है।"], ["You could have to leave early.", "तुम्हें जल्दी निकलना पड़ सकता है।"], ["He could have to buy a new charger.", "उसे नया चार्जर खरीदना पड़ सकता है।"], ["They could have to wait outside.", "उन्हें बाहर इंतज़ार करना पड़ सकता है।"], ["She could have to work on Sunday.", "उसे रविवार को काम करना पड़ सकता है।"], ["I could have to change my password.", "मुझे अपना पासवर्ड बदलना पड़ सकता है।"], ["You could have to pay a late fee.", "तुम्हें लेट फ़ीस भरनी पड़ सकती है।"], ["We could have to take another route.", "हमें दूसरा रास्ता लेना पड़ सकता है।"], ["He could have to repeat the step.", "उसे वह स्टेप दोहराना पड़ सकता है।"], ["She could have to explain it again.", "उसे यह दोबारा समझाना पड़ सकता है।"]], "28. May": [["May I come in, sir?", "क्या मैं अंदर आ सकता हूँ, सर?"], ["It may rain this evening.", "शायद आज शाम बारिश हो सकती है।"], ["May God bless you!", "भगवान तुम्हें आशीर्वाद दे!"], ["May I ask you a question?", "क्या मैं आपसे एक सवाल पूछ सकता हूँ?"], ["She may join the team next week.", "शायद वह अगले हफ्ते टीम ज्वाइन करे।"], ["May you live long!", "आपकी उम्र लंबी हो!"], ["We may leave early today.", "शायद हम आज जल्दी निकलें।"], ["You may sit down now.", "अब आप बैठ सकते हैं।"], ["He may forget the meeting link.", "शायद वह मीटिंग लिंक भूल जाए।"], ["May all your dreams come true!", "तुम्हारे सभी सपने सच हों!"]], "29. May be": [["He may be at home today.", "शायद वह आज घर पर हो सकता है।"], ["She may be busy right now.", "शायद वह अभी व्यस्त हो सकती है।"], ["It may be late by ten minutes.", "शायद यह दस मिनट देर से हो सकता है।"], ["This news may be true.", "शायद यह खबर सच हो सकती है।"], ["They may be on their way.", "शायद वे रास्ते में हो सकते हैं।"], ["You may be right.", "शायद तुम सही हो सकते हो।"], ["The store may be closed now.", "शायद दुकान अभी बंद हो सकती है।"], ["He may be tired after the trip.", "शायद वह ट्रिप के बाद थका हो सकता है।"], ["It may be cold in the morning.", "शायद सुबह ठंड हो सकती है।"], ["She may be the new manager.", "शायद वह नई मैनेजर हो सकती है।"]], "30. Might": [["It might rain tonight.", "शायद ही आज रात बारिश हो।"], ["He might come to the party.", "शायद ही वह पार्टी में आए।"], ["I might buy a new laptop later.", "शायद मैं बाद में नया लैपटॉप खरीदूँ।"], ["She might forget to call us.", "शायद ही वह हमें कॉल करना भूले।"], ["We might miss the last bus.", "शायद हमारी आखिरी बस छूट जाए।"], ["They might delay the launch.", "शायद वे लॉन्च टाल दें।"], ["You might like this movie.", "शायद तुम्हें यह फिल्म पसंद आए।"], ["He might be late because of rain.", "बारिश की वजह से उसे शायद देर हो।"], ["She might change her mind.", "शायद वह अपना मन बदल ले।"], ["This method might work.", "शायद यह तरीका काम करे।"]], "31. Must": [["You must wear a helmet.", "तुम्हें हेलमेट ज़रूर पहनना चाहिए।"], ["We must respect the law.", "हमें कानून का सम्मान ज़रूर करना चाहिए।"], ["You must submit the form today.", "तुम्हें आज फ़ॉर्म ज़रूर जमा करना होगा।"], ["She must stop eating junk food.", "उसे जंक फ़ूड खाना ज़रूर बंद करना चाहिए।"], ["I must wake up at 6 AM tomorrow.", "मुझे कल सुबह 6 बजे ज़रूर उठना है।"], ["You must not share your OTP.", "तुम्हें अपना OTP बिल्कुल शेयर नहीं करना चाहिए।"], ["He must finish this before leaving.", "उसे निकलने से पहले यह ज़रूर पूरा करना चाहिए।"], ["Passengers must carry a valid ticket.", "यात्रियों के पास वैध टिकट ज़रूर होना चाहिए।"], ["You must keep a backup copy.", "तुम्हें एक बैकअप कॉपी ज़रूर रखनी चाहिए।"], ["We must reach the airport early.", "हमें एयरपोर्ट ज़रूर जल्दी पहुँचना चाहिए।"]], "should have had to": [["You should have had to finish it yesterday.", "तुम्हें यह कल पूरा करना ही चाहिए था।"], ["He should have had to apologize immediately.", "उसे तुरंत माफ़ी माँगनी ही चाहिए थी।"], ["We should have had to keep a backup.", "हमें एक बैकअप रखना ही चाहिए था।"], ["She should have had to check the email first.", "उसे पहले ईमेल जाँचना ही चाहिए था।"], ["They should have had to follow the safety rules.", "उन्हें सुरक्षा नियमों का पालन करना ही चाहिए था।"], ["I should have had to wake up earlier.", "मुझे और जल्दी उठना ही चाहिए था।"], ["You should have had to pay the bill on time.", "तुम्हें समय पर बिल भरना ही चाहिए था।"], ["He should have had to verify his ID.", "उसे अपना आईडी सत्यापित करना ही चाहिए था।"], ["We should have had to inform the manager.", "हमें मैनेजर को सूचित करना ही चाहिए था।"], ["She should have had to wear a helmet.", "उसे हेलमेट पहनना ही चाहिए था।"]], "should be + V3 (Pass.)": [["This bug should be fixed today.", "यह बग आज ठीक किया जाना चाहिए।"], ["The report should be sent by 5 PM.", "रिपोर्ट शाम 5 बजे तक भेजी जानी चाहिए।"], ["Rules should be followed by everyone.", "नियमों का पालन सभी द्वारा किया जाना चाहिए।"], ["The room should be cleaned daily.", "कमरा रोज़ साफ़ किया जाना चाहिए।"], ["Passwords should be changed regularly.", "पासवर्ड नियमित रूप से बदले जाने चाहिए।"], ["Elders should be respected always.", "बड़ों का हमेशा सम्मान किया जाना चाहिए।"], ["A backup should be kept safely.", "एक बैकअप सुरक्षित रखा जाना चाहिए।"], ["This task should be completed soon.", "यह काम जल्द पूरा किया जाना चाहिए।"], ["The door should be locked at night.", "रात को दरवाज़ा बंद किया जाना चाहिए।"], ["Feedback should be given politely.", "फ़ीडबैक विनम्रता से दिया जाना चाहिए।"]], "should have been + V3": [["The email should have been sent yesterday.", "ईमेल कल भेजा जाना चाहिए था।"], ["This issue should have been fixed earlier.", "यह समस्या पहले ठीक की जानी चाहिए थी।"], ["I should have been informed on time.", "मुझे समय पर सूचित किया जाना चाहिए था।"], ["The bill should have been paid last week.", "बिल पिछले हफ्ते भरा जाना चाहिए था।"], ["A backup should have been saved before updating.", "अपडेट से पहले बैकअप सेव किया जाना चाहिए था।"], ["The file should have been checked carefully.", "फ़ाइल ध्यान से जाँची जानी चाहिए थी।"], ["The meeting should have been cancelled.", "मीटिंग रद्द की जानी चाहिए थी।"], ["He should have been invited to the party.", "उसे पार्टी में बुलाया जाना चाहिए था।"], ["The road should have been repaired months ago.", "सड़क महीनों पहले ठीक की जानी चाहिए थी।"], ["The rules should have been explained clearly.", "नियम साफ़-साफ़ समझाए जाने चाहिए थे।"]], "would be + Adj/Noun": [["It would be great to meet you.", "आपसे मिलना बहुत अच्छा होगा।"], ["That would be very helpful.", "वह बहुत मददगार होगा।"], ["He would be happy to hear this.", "वह यह सुनकर खुश होगा।"], ["It would be risky to skip the backup.", "बैकअप छोड़ना जोखिम भरा होगा।"], ["She would be a great leader.", "वह एक बेहतरीन लीडर होगी / होती।"], ["It would be easier with a template.", "टेम्पलेट के साथ यह आसान होगा।"], ["I would be glad to help you.", "मुझे आपकी मदद करके खुशी होगी।"], ["That would be a huge mistake.", "वह एक बहुत बड़ी गलती होगी।"], ["They would be proud of your progress.", "उन्हें तुम्हारी तरक्की पर गर्व होगा।"], ["It would be better to leave early.", "जल्दी निकलना बेहतर होगा।"]], "would have + Noun": [["If I saved more, I would have a car.", "अगर मैं ज़्यादा बचाता तो मेरे पास एक कार होती।"], ["You would have more time with a plan.", "एक प्लान के साथ तुम्हारे पास ज़्यादा समय होता।"], ["She would have a better job abroad.", "विदेश में उसके पास एक बेहतर नौकरी होती।"], ["We would have no doubts after reading.", "पढ़ने के बाद हमारे पास कोई शक नहीं होता।"], ["He would have a house by now.", "अब तक उसके पास एक घर होता।"], ["I would have more confidence with practice.", "अभ्यास से मेरे पास ज़्यादा आत्मविश्वास होता।"], ["They would have enough money for the trip.", "उनके पास ट्रिप के लिए पर्याप्त पैसे होते।"], ["You would have fewer bugs with testing.", "टेस्टिंग से तुम्हारे पास कम बग्स होते।"], ["We would have a clear answer today.", "आज हमारे पास एक साफ़ जवाब होता।"], ["She would have a new laptop soon.", "जल्द ही उसके पास एक नया लैपटॉप होता।"]], "would have been + Adj": [["It would have been easier with your help.", "तुम्हारी मदद से यह आसान हो गया होता।"], ["He would have been angry about that.", "वह उस बात पर नाराज़ हो गया होता।"], ["I would have been late without a cab.", "कैब के बिना मुझे देर हो गई होती।"], ["That would have been amazing.", "वह शानदार रहा होता।"], ["She would have been a doctor today.", "वह आज एक डॉक्टर होती।"], ["It would have been dangerous in the rain.", "बारिश में यह खतरनाक हो गया होता।"], ["We would have been ready by noon.", "हम दोपहर तक तैयार हो गए होते।"], ["They would have been proud of you.", "उन्हें तुम पर गर्व हुआ होता।"], ["It would have been cheaper yesterday.", "कल यह सस्ता रहा होता।"], ["He would have been at home if he weren't busy.", "अगर वह व्यस्त न होता तो घर पर होता।"]], "would have had + Noun": [["You would have had a car by now.", "अब तक तुम्हारे पास एक कार हो गई होती।"], ["She would have had enough sleep earlier.", "उसे पहले ही पर्याप्त नींद मिल गई होती।"], ["We would have had a backup if we saved it.", "अगर हमने सेव किया होता तो हमारे पास बैकअप होता।"], ["He would have had a chance to win.", "उसके पास जीतने का मौका होता।"], ["I would have had more money last year.", "पिछले साल मेरे पास ज़्यादा पैसे होते।"], ["They would have had a better seat.", "उनके पास एक बेहतर सीट होती।"], ["You would have had no trouble at the gate.", "तुम्हें गेट पर कोई परेशानी नहीं होती।"], ["She would have had a great experience.", "उसे एक शानदार अनुभव मिला होता।"], ["We would have had lunch by 2 PM.", "हमने दोपहर 2 बजे तक लंच कर लिया होता।"], ["He would have had two options left.", "उसके पास दो विकल्प बचे होते।"]], "can be + V3 (Pass.)": [["This problem can be solved easily.", "यह समस्या आसानी से हल की जा सकती है।"], ["The setting can be changed anytime.", "सेटिंग कभी भी बदली जा सकती है।"], ["English can be learned with daily practice.", "रोज़ अभ्यास से इंग्लिश सीखी जा सकती है।"], ["The file can be opened on mobile.", "फ़ाइल मोबाइल पर खोली जा सकती है।"], ["This match can be won by our team.", "यह मैच हमारी टीम द्वारा जीता जा सकता है।"], ["The bug can be fixed in ten minutes.", "बग दस मिनट में ठीक किया जा सकता है।"], ["Your password can be reset online.", "आपका पासवर्ड ऑनलाइन रीसेट किया जा सकता है।"], ["A backup can be created automatically.", "बैकअप अपने आप बनाया जा सकता है।"], ["The door can be locked from inside.", "दरवाज़ा अंदर से बंद किया जा सकता है।"], ["This chart can be exported as PDF.", "यह चार्ट PDF के रूप में एक्सपोर्ट किया जा सकता है।"]], "could have been + Adj": [["It could have been much worse.", "यह बहुत ज़्यादा खराब हो सकता था।"], ["I could have been an engineer.", "मैं एक इंजीनियर हो सकता था।"], ["She could have been at the station.", "वह स्टेशन पर हो सकती थी।"], ["He could have been more polite.", "वह थोड़ा और विनम्र हो सकता था।"], ["The trip could have been fun.", "ट्रिप मज़ेदार हो सकती थी।"], ["You could have been late today.", "तुम्हें आज देर हो सकती थी।"], ["That error could have been dangerous.", "वह एरर खतरनाक हो सकता था।"], ["We could have been ready earlier.", "हम पहले तैयार हो सकते थे।"], ["It could have been a simple fix.", "यह एक आसान सुधार हो सकता था।"], ["They could have been very happy.", "वे बहुत खुश हो सकते थे।"]], "could be + V3 (Pass.)": [["The flight could be delayed today.", "आज फ़्लाइट लेट की जा सकती है।"], ["This issue could be solved quickly.", "यह समस्या जल्दी हल की जा सकती है।"], ["The email could be sent later.", "ईमेल बाद में भेजा जा सकता है।"], ["Your account could be hacked without 2FA.", "2FA के बिना आपका अकाउंट हैक किया जा सकता है।"], ["The meeting could be moved to Monday.", "मीटिंग सोमवार को टाली जा सकती है।"], ["This tool could be improved further.", "इस टूल को और बेहतर किया जा सकता है।"], ["The bill could be paid online.", "बिल ऑनलाइन भरा जा सकता है।"], ["The room could be painted white.", "कमरा सफ़ेद रंगा जा सकता है।"], ["Money could be saved easily.", "पैसे आसानी से बचाए जा सकते हैं।"], ["The plan could be changed tomorrow.", "प्लान कल बदला जा सकता है।"]], "could have had + Noun": [["You could have had a car by now.", "अब तक तुम्हारे पास एक कार हो सकती थी।"], ["She could have had a better role.", "उसके पास एक बेहतर भूमिका हो सकती थी।"], ["He could have had more free time.", "उसके पास ज़्यादा खाली समय हो सकता था।"], ["We could have had a bigger office.", "हमारे पास एक बड़ा ऑफिस हो सकता था।"], ["I could have had full marks.", "मुझे पूरे नंबर मिल सकते थे।"], ["They could have had a backup copy.", "उनके पास एक बैकअप कॉपी हो सकती थी।"], ["You could have had lunch earlier.", "तुम पहले लंच कर सकते थे।"], ["He could have had a great career there.", "वहाँ उसका शानदार करियर हो सकता था।"], ["We could have had tea at home.", "हम घर पर चाय पी सकते थे।"], ["She could have had no problem at all.", "उसे बिल्कुल कोई परेशानी नहीं हो सकती थी।"]], "may/might be + V-ing": [["She may be studying right now.", "शायद वह अभी पढ़ रही हो।"], ["He might be sleeping at this time.", "शायद ही वह इस समय सो रहा हो।"], ["They may be waiting for our call.", "शायद वे हमारे कॉल का इंतज़ार कर रहे हों।"], ["My brother may be driving home.", "शायद मेरा भाई घर गाड़ी चला रहा हो।"], ["You might be missing a step.", "शायद तुम कोई स्टेप छोड़ रहे हो।"], ["She may be cooking dinner now.", "शायद वह अभी खाना बना रही हो।"], ["He might be working late tonight.", "शायद वह आज रात देर तक काम कर रहा हो।"], ["The kids may be playing outside.", "शायद बच्चे बाहर खेल रहे हों।"], ["We may be heading the right way.", "शायद हम सही दिशा में जा रहे हों।"], ["He might be joking with us.", "शायद वह हमसे मज़ाक कर रहा हो।"]], "may/might have + Noun": [["He may have a spare charger.", "शायद उसके पास एक एक्स्ट्रा चार्जर हो।"], ["She might have the password saved.", "शायद उसके पास पासवर्ड सेव हो।"], ["They may have a meeting now.", "शायद अभी उनकी मीटिंग हो।"], ["You may have a point there.", "शायद तुम्हारी बात में दम हो।"], ["He might have a fever today.", "शायद उसे आज बुखार हो।"], ["We may have enough time left.", "शायद हमारे पास पर्याप्त समय बचा हो।"], ["She may have a better idea.", "शायद उसके पास बेहतर आइडिया हो।"], ["He might have a car soon.", "शायद जल्द ही उसके पास कार हो।"], ["This file may have an error.", "शायद इस फ़ाइल में कोई एरर हो।"], ["They might have another option.", "शायद उनके पास दूसरा विकल्प हो।"]], "may/might have + V3": [["He may have forgotten the link.", "शायद वह लिंक भूल गया हो।"], ["She might have left early today.", "शायद वह आज जल्दी निकल गई हो।"], ["They may have finished the work.", "शायद उन्होंने काम पूरा कर लिया हो।"], ["I might have deleted the file.", "शायद मैंने फ़ाइल डिलीट कर दी हो।"], ["He may have reached Pune by now.", "शायद वह अब तक पुणे पहुँच गया हो।"], ["She might have called while I was out.", "शायद उसने तब कॉल किया हो जब मैं बाहर था।"], ["You may have missed my message.", "शायद तुमने मेरा मैसेज मिस कर दिया हो।"], ["They might have won the game.", "शायद वे गेम जीत गए हों।"], ["He may have taken the bus.", "शायद उसने बस ली हो।"], ["It might have rained at night.", "शायद रात को बारिश हुई हो।"]], "may/might have been + Adj": [["She may have been tired yesterday.", "शायद वह कल थकी रही हो।"], ["He might have been busy in a call.", "शायद वह किसी कॉल में व्यस्त रहा हो।"], ["They may have been late due to traffic.", "शायद वे ट्रैफिक की वजह से लेट हुए हों।"], ["It might have been a small mistake.", "शायद वह एक छोटी गलती रही हो।"], ["He may have been nervous on stage.", "शायद वह स्टेज पर घबराया रहा हो।"], ["She might have been at home then.", "शायद वह उस वक्त घर पर रही हो।"], ["The water may have been too cold.", "शायद पानी बहुत ठंडा रहा हो।"], ["You might have been right all along.", "शायद तुम शुरू से सही रहे हो।"], ["He may have been angry at first.", "शायद वह पहले नाराज़ रहा हो।"], ["It might have been hard for him.", "शायद वह उसके लिए कठिन रहा हो।"]], "may/might have been + V3": [["The email may have been sent already.", "शायद ईमेल पहले ही भेजा जा चुका हो।"], ["The package might have been delivered.", "शायद पैकेज डिलीवर हो चुका हो।"], ["The window may have been left open.", "शायद खिड़की खुली छोड़ दी गई हो।"], ["The bug might have been fixed last night.", "शायद बग कल रात ठीक कर दिया गया हो।"], ["His phone may have been stolen.", "शायद उसका फोन चोरी हो गया हो।"], ["The message might have been deleted.", "शायद मैसेज डिलीट हो गया हो।"], ["The meeting may have been postponed.", "शायद मीटिंग टाल दी गई हो।"], ["The bill might have been paid twice.", "शायद बिल दो बार भर दिया गया हो।"], ["The door may have been locked properly.", "शायद दरवाज़ा ठीक से बंद किया गया हो।"], ["This link might have been changed.", "शायद यह लिंक बदल दिया गया हो।"]], "must be + Adj/Noun": [["He must be tired after work.", "काम के बाद वह ज़रूर थका होगा।"], ["She must be at home right now.", "वह अभी ज़रूर घर पर होगी।"], ["You must be joking!", "तुम ज़रूर मज़ाक कर रहे होंगे!"], ["This must be the right address.", "यह ज़रूर सही पता होगा।"], ["They must be hungry now.", "उन्हें अभी ज़रूर भूख लगी होगी।"], ["He must be a very smart developer.", "वह ज़रूर एक बहुत स्मार्ट डेवलपर होगा।"], ["It must be cold outside tonight.", "आज रात बाहर ज़रूर ठंड होगी।"], ["You must be proud of yourself.", "तुम्हें ज़रूर अपने आप पर गर्व होगा।"], ["She must be busy in a meeting.", "वह ज़रूर एक मीटिंग में व्यस्त होगी।"], ["That must be very expensive.", "वह ज़रूर बहुत महँगा होगा।"]], "must be + V-ing": [["He must be sleeping right now.", "वह अभी ज़रूर सो रहा होगा।"], ["She must be studying for her exam.", "वह ज़रूर अपनी परीक्षा के लिए पढ़ रही होगी।"], ["They must be waiting at the station.", "वे ज़रूर स्टेशन पर इंतज़ार कर रहे होंगे।"], ["He must be driving carefully.", "वह ज़रूर सावधानी से गाड़ी चला रहा होगा।"], ["You must be feeling better now.", "तुम अब ज़रूर बेहतर महसूस कर रहे होंगे।"], ["She must be cooking lunch right now.", "वह अभी ज़रूर लंच बना रही होगी।"], ["He must be working on the report.", "वह ज़रूर रिपोर्ट पर काम कर रहा होगा।"], ["The kids must be watching cartoons.", "बच्चे ज़रूर कार्टून देख रहे होंगे।"], ["He must be looking for his keys.", "वह ज़रूर अपनी चाबियाँ ढूँढ रहा होगा।"], ["They must be enjoying the trip.", "वे ज़रूर ट्रिप का मज़ा ले रहे होंगे।"]], "must have + Noun": [["He must have a good laptop.", "उसके पास ज़रूर एक अच्छा लैपटॉप होगा।"], ["She must have a lot of patience.", "उसके पास ज़रूर बहुत धैर्य होगा।"], ["They must have a backup plan.", "उनके पास ज़रूर एक बैकअप प्लान होगा।"], ["You must have my phone number.", "तुम्हारे पास ज़रूर मेरा फोन नंबर होगा।"], ["He must have a car by now.", "अब तक उसके पास ज़रूर एक कार होगी।"], ["She must have a reason for being late.", "देर से आने की उसके पास ज़रूर कोई वजह होगी।"], ["This phone must have a great camera.", "इस फोन में ज़रूर एक बेहतरीन कैमरा होगा।"], ["He must have some experience.", "उसके पास ज़रूर कुछ अनुभव होगा।"], ["We must have enough water.", "हमारे पास ज़रूर पर्याप्त पानी होगा।"], ["She must have the file in her drive.", "उसके ड्राइव में ज़रूर वह फ़ाइल होगी।"]], "must have + V3": [["He must have reached home safely.", "वह ज़रूर सुरक्षित घर पहुँच गया होगा।"], ["She must have forgotten the meeting.", "वह ज़रूर मीटिंग भूल गई होगी।"], ["You must have seen this movie.", "तुमने ज़रूर यह फिल्म देखी होगी।"], ["They must have left early.", "वे ज़रूर जल्दी निकल गए होंगे।"], ["He must have paid the bill.", "उसने ज़रूर बिल भर दिया होगा।"], ["I must have dropped my pen there.", "मेरा पेन ज़रूर वहीं गिरा होगा।"], ["She must have worked really hard.", "उसने ज़रूर बहुत मेहनत की होगी।"], ["He must have read my message.", "उसने ज़रूर मेरा मैसेज पढ़ लिया होगा।"], ["We must have taken the wrong turn.", "हमने ज़रूर गलत मोड़ ले लिया होगा।"], ["It must have rained last night.", "कल रात ज़रूर बारिश हुई होगी।"]], "must have been + Adj": [["You must have been very happy.", "तुम ज़रूर बहुत खुश रहे होंगे।"], ["He must have been exhausted yesterday.", "कल वह ज़रूर बहुत थका रहा होगा।"], ["She must have been busy all morning.", "वह ज़रूर पूरी सुबह व्यस्त रही होगी।"], ["It must have been a tough exam.", "वह ज़रूर एक कठिन परीक्षा रही होगी।"], ["They must have been surprised.", "वे ज़रूर हैरान हुए होंगे।"], ["You must have been scared in the dark.", "अँधेरे में तुम ज़रूर डर गए होंगे।"], ["He must have been late because of rain.", "बारिश की वजह से उसे ज़रूर देर हुई होगी।"], ["It must have been delicious.", "वह ज़रूर स्वादिष्ट रहा होगा।"], ["She must have been proud of you.", "उसे तुम पर ज़रूर गर्व हुआ होगा।"], ["He must have been at the office then.", "उस वक्त वह ज़रूर ऑफिस में रहा होगा।"]], "must have had + Noun": [["He must have had a great time.", "उसने ज़रूर अच्छा समय बिताया होगा।"], ["She must have had a headache.", "उसे ज़रूर सिरदर्द रहा होगा।"], ["They must have had a backup ready.", "उनके पास ज़रूर एक बैकअप तैयार रहा होगा।"], ["You must have had a lot of work.", "तुम्हारे पास ज़रूर बहुत काम रहा होगा।"], ["He must have had a car earlier.", "पहले उसके पास ज़रूर एक कार रही होगी।"], ["We must have had the wrong link.", "हमारे पास ज़रूर गलत लिंक रहा होगा।"], ["She must have had a busy weekend.", "उसका वीकेंड ज़रूर व्यस्त रहा होगा।"], ["He must have had no choice.", "उसके पास ज़रूर कोई विकल्प नहीं रहा होगा।"], ["They must have had lunch by noon.", "उन्होंने दोपहर तक ज़रूर लंच कर लिया होगा।"], ["I must have had a typo in the code.", "मेरे कोड में ज़रूर कोई टाइपो रहा होगा।"]], "have to be + Adj": [["You have to be careful here.", "यहाँ तुम्हें सावधान रहना पड़ता है / होगा।"], ["He has to be ready by 9 AM.", "उसे सुबह 9 बजे तक तैयार होना होगा।"], ["We have to be patient with learners.", "हमें सीखने वालों के साथ धैर्य रखना होगा।"], ["She has to be polite to customers.", "उसे ग्राहकों के प्रति विनम्र रहना पड़ता है।"], ["You have to be honest in interviews.", "इंटरव्यू में तुम्हें ईमानदार होना पड़ता है।"], ["I have to be at the office early.", "मुझे ऑफिस जल्दी पहुँचना / रहना पड़ता है।"], ["They have to be quiet in the library.", "उन्हें लाइब्रेरी में शांत रहना पड़ता है।"], ["You have to be consistent to improve.", "सुधारने के लिए तुम्हें नियमित होना पड़ता है।"], ["He has to be strong right now.", "उसे अभी मज़बूत रहना होगा।"], ["We have to be careful with passwords.", "हमें पासवर्ड के साथ सावधान रहना पड़ता है।"]], "have to have + Noun": [["You have to have a valid ID.", "तुम्हारे पास एक वैध आईडी होना ज़रूरी है।"], ["A driver has to have a license.", "एक ड्राइवर के पास लाइसेंस होना ज़रूरी है।"], ["We have to have a backup plan.", "हमारे पास एक बैकअप प्लान होना ज़रूरी है।"], ["You have to have patience to learn.", "सीखने के लिए तुम्हारे पास धैर्य होना ज़रूरी है।"], ["He has to have good internet at home.", "उसके घर में अच्छा इंटरनेट होना ज़रूरी है।"], ["They have to have a ticket to enter.", "अंदर आने के लिए उनके पास टिकट होना ज़रूरी है।"], ["You have to have confidence while speaking.", "बोलते समय आत्मविश्वास होना ज़रूरी है।"], ["She has to have a laptop for this course.", "इस कोर्स के लिए उसके पास लैपटॉप होना ज़रूरी है।"], ["We have to have clear goals.", "हमारे पास साफ़ लक्ष्य होना ज़रूरी है।"], ["You have to have a passport to fly abroad.", "विदेश उड़ान के लिए पासपोर्ट होना ज़रूरी है।"]], "used to be + Adj": [["He used to be very shy.", "वह पहले बहुत शर्मीला हुआ करता था।"], ["I used to be afraid of public speaking.", "मैं पहले सबके सामने बोलने से डरता था।"], ["This area used to be very quiet.", "यह इलाका पहले बहुत शांत हुआ करता था।"], ["She used to be a teacher.", "वह पहले एक टीचर हुआ करती थी।"], ["We used to be neighbors.", "हम पहले पड़ोसी हुआ करते थे।"], ["He used to be thin in college.", "कॉलेज में वह पहले पतला हुआ करता था।"], ["That app used to be free.", "वह ऐप पहले मुफ़्त हुआ करता था।"], ["They used to be best friends.", "वे पहले सबसे अच्छे दोस्त हुआ करते थे।"], ["I used to be lazy about waking up.", "मैं पहले उठने में आलसी हुआ करता था।"], ["Winter used to be colder here.", "यहाँ पहले सर्दी ज़्यादा हुआ करती थी।"]], "used to have + Noun": [["I used to have a bicycle.", "मेरे पास पहले एक साइकिल हुआ करती थी।"], ["She used to have long hair.", "उसके पहले लंबे बाल हुआ करते थे।"], ["He used to have an old bike.", "उसके पास पहले एक पुरानी बाइक हुआ करती थी।"], ["We used to have a dog.", "हमारे पास पहले एक कुत्ता हुआ करता था।"], ["They used to have a shop in Pune.", "पुणे में उनकी पहले एक दुकान हुआ करती थी।"], ["I used to have more free time.", "मेरे पास पहले ज़्यादा खाली समय हुआ करता था।"], ["He used to have a keypad phone.", "उसके पास पहले एक कीपैड फोन हुआ करता था।"], ["We used to have meetings every Friday.", "हमारी हर शुक्रवार मीटिंग हुआ करती थी।"], ["She used to have a lot of books.", "उसके पास पहले बहुत सारी किताबें हुआ करती थीं।"], ["This town used to have fewer cars.", "इस शहर में पहले कम कारें हुआ करती थीं।"]], "ought to be + Adj": [["We ought to be kind to animals.", "हमें जानवरों के प्रति दयालु होना चाहिए।"], ["You ought to be proud of your effort.", "तुम्हें अपनी मेहनत पर गर्व होना चाहिए।"], ["He ought to be more responsible.", "उसे ज़्यादा जिम्मेदार होना चाहिए।"], ["Students ought to be punctual.", "छात्रों को समय का पाबंद होना चाहिए।"], ["She ought to be grateful for the help.", "उसे मदद के लिए आभारी होना चाहिए।"], ["We ought to be careful about privacy.", "हमें प्राइवेसी को लेकर सावधान होना चाहिए।"], ["You ought to be honest with yourself.", "तुम्हें अपने आप से ईमानदार होना चाहिए।"], ["They ought to be respectful to seniors.", "उन्हें सीनियर्स का सम्मान करना चाहिए।"], ["He ought to be home before dark.", "उसे अँधेरे से पहले घर पर होना चाहिए।"], ["We ought to be thankful every day.", "हमें हर दिन शुक्रगुज़ार होना चाहिए।"]]};
+let bhOpenRows = {};
+function toggleBhExamples(key) { bhOpenRows[key] = !bhOpenRows[key]; renderBeHaveTab(); }
+function toggleAllBhExamples(open) {
+  bhOpenRows = {};
+  if (open) Object.keys(MODAL_10_EXAMPLES).forEach(k => { bhOpenRows[k] = true; });
+  renderBeHaveTab();
+}
+
+function getBeHaveFamilies() {
+  const [nEn, nHi] = bhObjects[bhObjIdx];
+  const [aEn, aHi] = bhStates[bhAdjIdx];
+  const v = V();
+  return [
+    {
+      group: "Simple Be / Have",
+      title: "Simple Possession & State of Being (No Action Verb)",
+      subtitle: "Talk about what you HAVE (पास होना) and what you ARE (होना) in Present, Past & Future.",
+      badge: "है / था / होगा",
+      rows: [
+        ["Have / Has (Present)", [["sub","Sub"],"+",["hv","have/has"],"+",["obj","Noun"]], `I have ${nEn}.`, `मेरे पास ${nHi} है।`, "Present possession (She has...)"],
+        ["Have Neg (Present)", [["sub","Sub"],"+",["hv","do/does"],"+",["neg","not"],"+",["hv","have"],"+",["obj","Noun"]], `I do not have ${nEn}.`, `मेरे पास ${nHi} नहीं है।`, "No possession now"],
+        ["Had (Past)", [["sub","Sub"],"+",["hv","had"],"+",["obj","Noun"]], `I had ${nEn}.`, `मेरे पास ${nHi} था/थी।`, "Past possession"],
+        ["Had Neg (Past)", [["sub","Sub"],"+",["hv","did"],"+",["neg","not"],"+",["hv","have"],"+",["obj","Noun"]], `I did not have ${nEn}.`, `मेरे पास ${nHi} नहीं था/थी।`, "Always 'did not have'"],
+        ["Will have (Future)", [["sub","Sub"],"+",["hv","will have"],"+",["obj","Noun"]], `I will have ${nEn}.`, `मेरे पास ${nHi} होगा/होगी।`, "Future possession"],
+        ["Is / Am / Are (State)", [["sub","Sub"],"+",["hv","is/am/are"],"+",["obj","Adj / Place"]], `I am ${aEn}.`, `मैं ${aHi} हूँ।`, "Current state / place"],
+        ["Was / Were (Past State)", [["sub","Sub"],"+",["hv","was/were"],"+",["obj","Adj / Place"]], `He was ${aEn}.`, `वह ${aHi} था।`, "Past state / place"],
+        ["Will be (Future State)", [["sub","Sub"],"+",["hv","will be"],"+",["obj","Adj / Place"]], `They will be ${aEn}.`, `वे ${aHi} होंगे।`, "Future state / place"]
+      ]
+    },
+    {
+      group: "Should",
+      title: "Should — Complete Family (All 12 Forms)",
+      subtitle: "Includes all 9 core forms (Should, Should be, Should be + V-ing, Should have been, Should have been + V-ing, Should have + V3, Should have + noun, Should have had, Should have to) + Passive forms.",
+      badge: "चाहिए / होना चाहिए / करना ही चाहिए",
+      rows: [
+        ["1. Should", [["sub","Sub"],"+",["hv","should"],"+",["v","V1"]], `You should ${v.v1} ${v.objEn}.`, `तुम्हें ${v.objHi} ${v.hi}ना चाहिए।`, "चाहिए – Advice"],
+        ["2. Should be", [["sub","Sub"],"+",["hv","should be"],"+",["obj","Adj/Noun"]], `You should be ${aEn}.`, `तुम्हें ${aHi} होना चाहिए।`, "होना चाहिए"],
+        ["3. Should be + V-ing", [["sub","Sub"],"+",["hv","should be"],"+",["v","V-ing"]], `He should be ${v.ving} ${v.objEn}.`, `उसे अभी ${v.objHi} ${v.hi} रहा होना चाहिए।`, "कर रहा होना चाहिए"],
+        ["4. Should have been", [["sub","Sub"],"+",["hv","should have been"],"+",["obj","Adj/Noun"]], `You should have been ${aEn}.`, `तुम्हें ${aHi} होना चाहिए था।`, "होना चाहिए था"],
+        ["5. Should have been + V-ing", [["sub","Sub"],"+",["hv","should have been"],"+",["v","V-ing"]], `He should have been ${v.ving} ${v.objEn}.`, `उसे ${v.objHi} ${v.hi} रहा होना चाहिए था।`, "कर रहा होना चाहिए था"],
+        ["6. Should have + V3", [["sub","Sub"],"+",["hv","should have"],"+",["v","V3"]], `You should have ${v.v3} ${v.objEn}.`, `तुम्हें ${v.objHi} ${v.hi}ना चाहिए था।`, "करना चाहिए था"],
+        ["7. Should have + noun", [["sub","Sub"],"+",["hv","should have"],"+",["obj","Noun"]], `You should have ${nEn}.`, `तुम्हारे पास ${nHi} होना चाहिए।`, "पास होना चाहिए"],
+        ["8. Should have had", [["sub","Sub"],"+",["hv","should have had"],"+",["obj","Noun"]], `You should have had ${nEn}.`, `तुम्हारे पास ${nHi} होना चाहिए था।`, "पास होना चाहिए था"],
+        ["9. Should have to", [["sub","Sub"],"+",["hv","should have to"],"+",["v","V1"]], `You should have to ${v.v1} ${v.objEn}.`, `तुम्हें ${v.objHi} ${v.hi}ना ही चाहिए।`, "करना ही चाहिए"],
+        ["should have had to", [["sub","Sub"],"+",["hv","should have had to"],"+",["v","V1"]], `You should have had to ${v.v1} ${v.objEn}.`, `तुम्हें ${v.objHi} ${v.hi}ना ही चाहिए था।`, "करना ही चाहिए था (Past compulsion)"],
+        ["should be + V3 (Pass.)", [["obj","Obj"],"+",["hv","should be"],"+",["v","V3"]], `It should be ${v.v3}.`, `यह ${v.hiPast} जाना चाहिए।`, "Passive advice"],
+        ["should have been + V3", [["obj","Obj"],"+",["hv","should have been"],"+",["v","V3"]], `It should have been ${v.v3}.`, `यह ${v.hiPast} जाना चाहिए था।`, "Passive past regret"]
+      ]
+    },
+    {
+      group: "Would",
+      title: "Would — Complete Family (All 10 Forms)",
+      subtitle: "Includes Would, Would like to, Would + V1 (past habits), Would be + V-ing, Would have + V3, Would have to + state/possession forms.",
+      badge: "पसंद करेंगे / करता था / करना पड़ता होगा",
+      rows: [
+        ["10. Would", [["sub","Sub"],"+",["hv","would"],"+",["v","V1"]], `Would you ${v.v1} ${v.objEn}, please?`, `कृपया क्या आप ${v.objHi} ${v.hiFutYou}?`, "Past future, polite requests"],
+        ["11. Would like to", [["sub","Sub"],"+",["hv","would like to"],"+",["v","V1"]], `I would like to ${v.v1} ${v.objEn}.`, `मैं ${v.objHi} ${v.hi}ना पसंद करूँगा।`, "करना पसंद करेंगे"],
+        ["12. Would + V1 (Habit)", [["sub","Sub"],"+",["hv","would"],"+",["v","V1"]], `As a kid, I would ${v.v1} ${v.objEn}.`, `बचपन में मैं ${v.objHi} ${v.hi}ा करता था।`, "Past habits"],
+        ["13. Would be + V-ing", [["sub","Sub"],"+",["hv","would be"],"+",["v","V-ing"]], `She would be ${v.ving} ${v.objEn}.`, `वह अभी ${v.objHi} ${v.hi} रही होगी।`, "कर रहा होगा"],
+        ["14. Would have + V3", [["sub","Sub"],"+",["hv","would have"],"+",["v","V3"]], `I would have ${v.v3} ${v.objEn}.`, `मैं ${v.objHi} ${v.hi} चुका होगा / मैंने ${v.hiPast} होता।`, "कर चुका होगा"],
+        ["15. Would have to", [["sub","Sub"],"+",["hv","would have to"],"+",["v","V1"]], `He would have to ${v.v1} ${v.objEn}.`, `उसे ${v.objHi} ${v.hi}ना पड़ता होगा।`, "करना पड़ता होगा"],
+        ["would be + Adj/Noun", [["sub","Sub"],"+",["hv","would be"],"+",["obj","Adj/Place"]], `It would be ${aEn}.`, `यह ${aHi} होगा / होता।`, "Imaginary or polite guess"],
+        ["would have + Noun", [["sub","Sub"],"+",["hv","would have"],"+",["obj","Noun"]], `I would have ${nEn}.`, `मेरे पास ${nHi} होता।`, "Imaginary possession"],
+        ["would have been + Adj", [["sub","Sub"],"+",["hv","would have been"],"+",["obj","Adj/Place"]], `It would have been ${aEn}.`, `यह ${aHi} हो गया होता / रहा होता।`, "Past imaginary state"],
+        ["would have had + Noun", [["sub","Sub"],"+",["hv","would have had"],"+",["obj","Noun"]], `You would have had ${nEn}.`, `तुम्हारे पास ${nHi} हो गया होता।`, "Past imaginary possession"]
+      ]
+    },
+    {
+      group: "Can",
+      title: "Can — Complete Family (All 7 Forms)",
+      subtitle: "Includes Can, Can be, Can be + V-ing, Can have, Can't have + V3, Can have to + Passive.",
+      badge: "सकता है / करना पड़ सकता है",
+      rows: [
+        ["16. Can", [["sub","Sub"],"+",["hv","can"],"+",["v","V1"]], `I can ${v.v1} ${v.objEn}.`, `मैं ${v.objHi} ${v.hi} सकता हूँ।`, "सकता है – Ability"],
+        ["17. Can be", [["sub","Sub"],"+",["hv","can be"],"+",["obj","Adj/Noun"]], `It can be ${aEn}.`, `यह ${aHi} हो सकता है।`, "हो सकता है"],
+        ["18. Can be + V-ing", [["sub","Sub"],"+",["hv","can be"],"+",["v","V-ing"]], `He can be ${v.ving} ${v.objEn}.`, `वह अभी ${v.objHi} ${v.hi} रहा हो सकता है।`, "कर रहा हो सकता है"],
+        ["19. Can have", [["sub","Sub"],"+",["hv","can have"],"+",["obj","Noun"]], `Anyone can have ${nEn}.`, `किसी के भी पास ${nHi} हो सकता है।`, "पास हो सकता है"],
+        ["20. Can't have + V3", [["sub","Sub"],"+",["hv","can't have"],"+",["v","V3"]], `He can't have ${v.v3} ${v.objEn}.`, `उसने ${v.objHi} नहीं ${v.hiPast} हो सकता।`, "ऐसा हुआ नहीं हो सकता"],
+        ["21. Can have to", [["sub","Sub"],"+",["hv","can have to"],"+",["v","V1"]], `You can have to ${v.v1} ${v.objEn}.`, `तुम्हें ${v.objHi} ${v.hi}ना पड़ सकता है।`, "करना पड़ सकता है"],
+        ["can be + V3 (Pass.)", [["obj","Obj"],"+",["hv","can be"],"+",["v","V3"]], `It can be ${v.v3}.`, `यह ${v.hiPast} जा सकता है।`, "Passive ability"]
+      ]
+    },
+    {
+      group: "Could",
+      title: "Could — Complete Family (All 9 Forms)",
+      subtitle: "Includes Could, Could have + V3, Could have + noun, Could be, Could be + V-ing, Could have to + Passive & missed state.",
+      badge: "सकता था / करना पड़ सकता है",
+      rows: [
+        ["22. Could", [["sub","Sub"],"+",["hv","could"],"+",["v","V1"]], `I could ${v.v1} ${v.objEn}.`, `मैं ${v.objHi} ${v.hi} सकता था।`, "सकता था, polite request"],
+        ["23. Could have + V3", [["sub","Sub"],"+",["hv","could have"],"+",["v","V3"]], `You could have ${v.v3} ${v.objEn}.`, `तुम ${v.objHi} ${v.hi} सकते थे।`, "कर सकता था"],
+        ["24. Could have + noun", [["sub","Sub"],"+",["hv","could have"],"+",["obj","Noun"]], `You could have ${nEn}.`, `तुम्हारे पास ${nHi} हो सकता है / था।`, "पास हो सकता है"],
+        ["25. Could be", [["sub","Sub"],"+",["hv","could be"],"+",["obj","Adj/Noun"]], `He could be ${aEn}.`, `वह ${aHi} हो सकता है।`, "हो सकता है"],
+        ["26. Could be + V-ing", [["sub","Sub"],"+",["hv","could be"],"+",["v","V-ing"]], `She could be ${v.ving} ${v.objEn}.`, `वह ${v.objHi} ${v.hi} रही हो सकती है।`, "कर रहा हो सकता है"],
+        ["27. Could have to", [["sub","Sub"],"+",["hv","could have to"],"+",["v","V1"]], `We could have to ${v.v1} ${v.objEn}.`, `हमें ${v.objHi} ${v.hi}ना पड़ सकता है।`, "करना पड़ सकता है"],
+        ["could have been + Adj", [["sub","Sub"],"+",["hv","could have been"],"+",["obj","Adj/Place"]], `I could have been ${aEn}.`, `मैं ${aHi} हो सकता था।`, "Missed past state"],
+        ["could be + V3 (Pass.)", [["obj","Obj"],"+",["hv","could be"],"+",["v","V3"]], `It could be ${v.v3}.`, `यह ${v.hiPast} जा सकता है / था।`, "Passive possibility"],
+        ["could have had + Noun", [["sub","Sub"],"+",["hv","could have had"],"+",["obj","Noun"]], `You could have had ${nEn} by now.`, `अब तक तुम्हारे पास ${nHi} हो सकता था।`, "Missed past possession"]
+      ]
+    },
+    {
+      group: "May / Might",
+      title: "May & Might — Complete Family (All 8 Forms)",
+      subtitle: "Includes May (permission, possibility, wishes), May be (शायद हो सकता है), and Might (कम संभावना).",
+      badge: "शायद / कम संभावना",
+      rows: [
+        ["28. May", [["sub","Sub"],"+",["hv","may"],"+",["v","V1"]], `I may ${v.v1} ${v.objEn}.`, `शायद मैं ${v.objHi} ${v.hiMayI}।`, "Permission, possibility, wishes"],
+        ["29. May be", [["sub","Sub"],"+",["hv","may be"],"+",["obj","Adj/Noun"]], `He may be ${aEn}.`, `शायद वह ${aHi} हो सकता है।`, "शायद हो सकता है"],
+        ["30. Might", [["sub","Sub"],"+",["hv","might"],"+",["v","V1"]], `He might ${v.v1} ${v.objEn}.`, `शायद ही वह ${v.objHi} ${v.hiMightHe}।`, "कम संभावना (~20%)"],
+        ["may/might be + V-ing", [["sub","Sub"],"+",["hv","may/might be"],"+",["v","V-ing"]], `She may be ${v.ving} ${v.objEn}.`, `शायद वह अभी ${v.objHi} ${v.hi} रही हो।`, "Possible ongoing action"],
+        ["may/might have + Noun", [["sub","Sub"],"+",["hv","may/might have"],"+",["obj","Noun"]], `He may have ${nEn}.`, `शायद उसके पास ${nHi} हो।`, "Possible possession"],
+        ["may/might have + V3", [["sub","Sub"],"+",["hv","may/might have"],"+",["v","V3"]], `He might have ${v.v3} it.`, `शायद ही उसने यह ${v.hiPast} हो।`, "Possible past action"],
+        ["may/might have been + Adj", [["sub","Sub"],"+",["hv","may/might have been"],"+",["obj","Adj/Place"]], `She may have been ${aEn}.`, `शायद वह ${aHi} रही हो।`, "Possible past state"],
+        ["may/might have been + V3", [["obj","Obj"],"+",["hv","may/might have been"],"+",["v","V3"]], `It may have been ${v.v3}.`, `शायद यह ${v.hiPast} गया हो।`, "Passive past chance"]
+      ]
+    },
+    {
+      group: "Must",
+      title: "Must — Complete Family (All 7 Forms)",
+      subtitle: "Includes Must (जरूर, निश्चित रूप से) plus state, continuous, possession & past deduction forms.",
+      badge: "जरूर / निश्चित रूप से",
+      rows: [
+        ["31. Must", [["sub","Sub"],"+",["hv","must"],"+",["v","V1"]], `You must ${v.v1} ${v.objEn}.`, `तुम्हें ज़रूर ${v.objHi} ${v.hi}ना चाहिए।`, "जरूर, निश्चित रूप से"],
+        ["must be + Adj/Noun", [["sub","Sub"],"+",["hv","must be"],"+",["obj","Adj/Place"]], `He must be ${aEn}.`, `वह ज़रूर ${aHi} होगा।`, "Strong present guess"],
+        ["must be + V-ing", [["sub","Sub"],"+",["hv","must be"],"+",["v","V-ing"]], `She must be ${v.ving} ${v.objEn}.`, `वह ज़रूर अभी ${v.objHi} ${v.hi} रही होगी।`, "Strong ongoing guess"],
+        ["must have + Noun", [["sub","Sub"],"+",["hv","must have"],"+",["obj","Noun"]], `He must have ${nEn}.`, `उसके पास ज़रूर ${nHi} होगा।`, "Strong possession guess"],
+        ["must have + V3", [["sub","Sub"],"+",["hv","must have"],"+",["v","V3"]], `He must have ${v.v3} ${v.objEn}.`, `उसने ज़रूर ${v.objHi} ${v.hiPast} होगा।`, "Strong past deduction"],
+        ["must have been + Adj", [["sub","Sub"],"+",["hv","must have been"],"+",["obj","Adj/Place"]], `You must have been ${aEn}.`, `तुम ज़रूर ${aHi} रहे होंगे।`, "Strong past state guess"],
+        ["must have had + Noun", [["sub","Sub"],"+",["hv","must have had"],"+",["obj","Noun"]], `He must have had ${nEn}.`, `उसके पास ज़रूर ${nHi} रहा होगा।`, "Strong past possession"]
+      ]
+    },
+    {
+      group: "Have to / Used to",
+      title: "Have to / Used to / Ought to — Be & Have Forms",
+      subtitle: "Extra daily patterns for compulsion, past habits, and moral duty.",
+      badge: "होना पड़ता है / हुआ करता था",
+      rows: [
+        ["have to be + Adj", [["sub","Sub"],"+",["hv","have to be"],"+",["obj","Adj"]], `You have to be ${aEn}.`, `तुम्हें ${aHi} होना पड़ता है / होगा।`, "Required state"],
+        ["have to have + Noun", [["sub","Sub"],"+",["hv","have to have"],"+",["obj","Noun"]], `You have to have ${nEn}.`, `तुम्हारे पास ${nHi} होना ज़रूरी है।`, "Required possession"],
+        ["used to be + Adj", [["sub","Sub"],"+",["hv","used to be"],"+",["obj","Adj"]], `He used to be ${aEn}.`, `वह पहले ${aHi} हुआ करता था।`, "Discontinued past state"],
+        ["used to have + Noun", [["sub","Sub"],"+",["hv","used to have"],"+",["obj","Noun"]], `I used to have ${nEn}.`, `मेरे पास पहले ${nHi} हुआ करता था।`, "Discontinued possession"],
+        ["ought to be + Adj", [["sub","Sub"],"+",["hv","ought to be"],"+",["obj","Adj"]], `We ought to be ${aEn}.`, `हमें ${aHi} होना चाहिए।`, "Moral duty / stronger should"]
+      ]
+    }
+  ];
+}
+
+function renderBeHaveTab() {
+  // Object chips
+  document.getElementById('bhObjChips').innerHTML = bhObjects.map(([en, hi], i) => `
+    <button type="button" onclick="bhObjIdx=${i};renderBeHaveTab();" class="px-2.5 py-1 rounded-full text-xs font-semibold border transition ${
+      i === bhObjIdx ? 'bg-teal-600 text-white border-teal-600' : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-teal-400'
+    }">${en} <span class="opacity-75">(${hi})</span></button>
+  `).join('');
+
+  // State chips
+  document.getElementById('bhAdjChips').innerHTML = bhStates.map(([en, hi], i) => `
+    <button type="button" onclick="bhAdjIdx=${i};renderBeHaveTab();" class="px-2.5 py-1 rounded-full text-xs font-semibold border transition ${
+      i === bhAdjIdx ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-indigo-400'
+    }">${en} <span class="opacity-75">(${hi})</span></button>
+  `).join('');
+
+  const families = getBeHaveFamilies();
+  const groups = ['All', ...families.map(f => f.group)];
+  document.getElementById('bhModalFilters').innerHTML = groups.map(g => `
+    <button type="button" onclick="bhModalFilter='${escAttr(g)}';renderBeHaveTab();" class="px-2.5 py-1 rounded-full text-xs font-semibold transition ${
+      bhModalFilter === g ? 'bg-blue-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+    }">${g}</button>
+  `).join('');
+
+  const filtered = families.filter(f => bhModalFilter === 'All' || f.group === bhModalFilter);
+  document.getElementById('bhContainer').innerHTML = filtered.map(f => `
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+      <div class="px-4 py-3 bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 flex flex-wrap justify-between items-center gap-2">
+        <div>
+          <h3 class="font-bold text-sm sm:text-base">${f.title}</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">${f.subtitle}</p>
+        </div>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 dark:bg-blue-900/50 text-blue-800 dark:text-blue-200 text-xs font-bold">${f.badge}</span>
+      </div>
+      <div class="overflow-x-auto p-3">
+        <table class="w-full text-left text-xs sm:text-sm border-collapse">
+          <thead>
+            <tr class="bg-slate-900 text-white text-[11px] uppercase tracking-wider">
+              <th class="p-2.5 rounded-tl-lg w-40">Form</th>
+              <th class="p-2.5">Formula</th>
+              <th class="p-2.5">Live Example (English)</th>
+              <th class="p-2.5">Hindi Meaning</th>
+              <th class="p-2.5 rounded-tr-lg">When to Use</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+            ${f.rows.map(r => {
+              const exList = MODAL_10_EXAMPLES[r[0]] || [];
+              const isOpen = !!bhOpenRows[r[0]];
+              return `
+              <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
+                <td class="p-2.5 font-bold whitespace-nowrap text-teal-700 dark:text-teal-300">
+                  <div>${r[0]}</div>
+                  ${exList.length ? `<button type="button" onclick="toggleBhExamples('${escAttr(r[0])}')" class="mt-1 px-2 py-0.5 rounded-full text-[10px] font-bold border transition ${
+                    isOpen ? 'bg-blue-600 text-white border-blue-600' : 'bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-800 hover:bg-blue-100'
+                  }">${isOpen ? 'Hide 10 ▴' : '10 Examples ▾'}</button>` : ''}
+                </td>
+                <td class="p-2.5 min-w-[180px]"><div class="flex flex-wrap items-center gap-0.5">${tokHtml(r[1])}</div></td>
+                <td class="p-2.5">
+                  <div class="flex justify-between items-center gap-2">
+                    <span class="en-text font-semibold">${r[2]}</span>
+                    <button type="button" onclick="speak('${escAttr(r[2])}')" class="shrink-0 px-1.5 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-xs">🔊</button>
+                  </div>
+                </td>
+                <td class="p-2.5"><span class="hindi-text text-xs sm:text-sm">${r[3]}</span></td>
+                <td class="p-2.5 text-xs text-slate-500 dark:text-slate-400">${r[4]}</td>
+              </tr>
+              ${isOpen && exList.length ? `
+              <tr class="bg-blue-50/40 dark:bg-blue-950/20">
+                <td colspan="5" class="p-3">
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+                    ${exList.map(([en, hi], idx) => `
+                      <div class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-blue-100 dark:border-blue-900/60 flex justify-between items-start gap-2">
+                        <div>
+                          <div class="text-xs sm:text-sm font-semibold"><span class="text-blue-600 dark:text-blue-400 font-bold mr-1">${idx + 1}.</span><span class="en-text">${en}</span></div>
+                          <div class="hindi-text text-xs mt-0.5 ml-4">${hi}</div>
+                        </div>
+                        <button type="button" onclick="speak('${escAttr(en)}')" class="shrink-0 px-1.5 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-xs">🔊</button>
+                      </div>
+                    `).join('')}
+                  </div>
+                </td>
+              </tr>` : ''}`;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `).join('');
+}
+
 /* ================= INIT ================= */
 initTheme();
 renderVerbChips();
@@ -2602,6 +3330,8 @@ renderFlashcard();
 renderPlan();
 renderConversations();
 renderSpeakingStudioTables();
+buildWritingItems(false);
+renderBeHaveTab();
 </script>
 </body>
 </html>
